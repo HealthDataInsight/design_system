@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Added a `width:` option to `ds_summary_list` row keys, values and actions to resize those columns using the standard grid widths.
 
+### Changed
+
+- Moved the `alert_and_notice` partial from `app/views/layouts/` to `app/views/shared/`; apps that override it must move their copy to match.
+
 ## [0.17.0] - 2026-11-04
 
 ### Changed
