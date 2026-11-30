@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Added shared `FormBuilderTestable` tests checking that `small: true` renders small checkboxes, so brand plugins such as HDI are covered.
 
+### Changed
+
+- Moved the `alert_and_notice` partial from `app/views/layouts/` to `app/views/shared/`; apps that override it must move their copy to match.
+
 ## [0.17.0] - 2026-11-04
 
 ### Changed
