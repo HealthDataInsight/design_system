@@ -4,7 +4,7 @@ class BrandedControllerTest < ActionDispatch::IntegrationTest
   test 'engine helper methods are not routable controller actions' do
     actions = ApplicationController.action_methods
 
-    DesignSystem::Branded::NON_ACTION_METHODS.each { |name| assert_not_includes actions, name }
+    DesignSystem::Branded.public_instance_methods.each { |name| assert_not_includes actions, name.to_s }
   end
 
   %w[govuk nhsuk].each do |brand|

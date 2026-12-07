@@ -4,23 +4,17 @@ module DesignSystem
     extend ActiveSupport::Concern
 
     # Public so host code can call them (e.g. `controller.navigation_items`), but never routable as actions.
-    NON_ACTION_METHODS = %w[
-      brand navigation_items footer_links copyright_notice copyright_notice= govuk_footer_elements=
-      govuk_footer_elements? add_navigation_item add_footer_link
-    ].freeze
-
     class_methods do
       def action_methods
-        super - NON_ACTION_METHODS
+        super - Branded.public_instance_methods.map(&:to_s)
       end
     end
 
-    included do
-      attr_reader :navigation_items
-      attr_reader :footer_links
-      attr_accessor :copyright_notice
-      attr_writer :govuk_footer_elements
+    attr_reader :navigation_items, :footer_links
+    attr_accessor :copyright_notice
+    attr_writer :govuk_footer_elements
 
+    included do
       helper DesignSystemHelper
       helper_method :ds_root_path
     end
