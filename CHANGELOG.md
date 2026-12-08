@@ -10,6 +10,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Moved the `alert_and_notice` partial from `app/views/layouts/` to `app/views/shared/`; apps that override it must move their copy to match.
+- The NHS header search box now submits its terms as `q`, matching GOV.UK; apps reading `params['search-field']`
+  must read `params[:q]` instead.
+
+### Fixed
+
+- Fixed form builders storing their brand in the shared `govuk_design_system_formbuilder` configuration, which could
+  give a form another brand's CSS classes. Each form builder now keeps its own brand.
+- Fixed `ds_summary_card` taking its brand from the controller rather than its own class.
+- Fixed the generic `PaginationRenderer` hard-coding `nhsuk-` arrow icon modifier classes.
 
 ## [0.17.0] - 2026-11-04
 
