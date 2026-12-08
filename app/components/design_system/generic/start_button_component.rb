@@ -13,6 +13,8 @@ module DesignSystem
       end
 
       attr_reader :text, :options
+
+      def href = options[:href]
     end
   end
 end
