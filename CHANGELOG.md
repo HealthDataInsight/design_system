@@ -10,6 +10,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Moved the `alert_and_notice` partial from `app/views/layouts/` to `app/views/shared/`; apps that override it must move their copy to match.
+- `ds_pagination` now HTML-escapes `previous_label`/`next_label` unless they are `html_safe`.
+- `ds_render_template` now raises `ArgumentError` for an unregistered brand or a layout other than `application`,
+  `full_page` or `left_panel`.
+- `ds_start_button` now adds caller-supplied classes to its own, and ignores caller `href` and `role` overrides.
+
+### Fixed
+
+- GOV.UK and NHS layout scripts now carry the CSP nonce, so they run under a nonce-based `script-src`.
+- `DesignSystem::Branded` methods are no longer routable as controller actions.
 
 ## [0.17.0] - 2026-11-04
 

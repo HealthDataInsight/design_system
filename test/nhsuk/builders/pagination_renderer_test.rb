@@ -40,6 +40,15 @@ module DesignSystem
             end
           end
         end
+
+        test 'caller-supplied labels are escaped' do
+          @assistants = [Assistant.new(title: '1'), Assistant.new(title: '2')].paginate(page: 1, per_page: 1)
+
+          @output_buffer = ds_pagination(@assistants, previous_label: '<b>unknown</b>', next_label: '<b>unknown</b>')
+
+          assert_select 'b', false
+          assert_includes @output_buffer, '&lt;b&gt;unknown&lt;/b&gt;'
+        end
       end
     end
   end
