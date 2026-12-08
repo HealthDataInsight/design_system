@@ -7,14 +7,11 @@ module DesignSystem
       def initialize(text, href, options = {})
         super()
         @text = text
-        # Caller classes are added to ours; our own href, role and data-module always win.
-        @options = css_class_options_merge(options, ["#{brand}-button", "#{brand}-button--start"]).
-                   merge(href:, role: 'button', draggable: 'false', 'data-module': "#{brand}-button")
+        @href = href
+        @options = options.merge('data-module': "#{brand}-button")
       end
 
-      attr_reader :text, :options
-
-      def href = options[:href]
+      attr_reader :text, :href, :options
     end
   end
 end
