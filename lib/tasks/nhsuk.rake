@@ -28,7 +28,7 @@ module NhsukHelpers
   end
 
   def self.validate_version(version, brand)
-    return if version&.match(/^\d+\.\d+\.\d+$/)
+    return if version&.match?(/\A\d+\.\d+\.\d+\z/)
 
     raise "Please provide a version number in the format x.x.x (e.g., rake app:make_#{brand}\\[9.3.0\\])"
   end
@@ -91,7 +91,7 @@ task :make_nhsuk, [:version] do |_t, args|
   temp_dir = Dir.mktmpdir("#{brand}-frontend")
   begin
     Dir.chdir(temp_dir) do
-      system("npm install #{brand}-frontend@#{version}")
+      system('npm', 'install', "#{brand}-frontend@#{version}")
     end
 
     NhsukHelpers.setup_directories(version, brand)

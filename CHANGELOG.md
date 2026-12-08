@@ -20,6 +20,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - GOV.UK and NHS layout scripts now carry the CSP nonce, so they run under a nonce-based `script-src`.
 - `DesignSystem::Branded` methods are no longer routable as controller actions.
 
+### Security
+
+- `make_govuk` and `make_nhsuk` now anchor version validation to the whole string (`\A...\z`) and call
+  `npm install` without a shell, so a multi-line version argument can no longer run extra shell commands.
+
 ## [0.17.0] - 2026-11-04
 
 ### Changed
