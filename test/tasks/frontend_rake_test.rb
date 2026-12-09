@@ -1,8 +1,9 @@
 require 'test_helper'
 require 'rake'
 
-load File.expand_path('../../lib/tasks/govuk.rake', __dir__)
-load File.expand_path('../../lib/tasks/nhsuk.rake', __dir__)
+# The dummy app usually loads these already; guard to avoid redefinition warnings.
+load File.expand_path('../../lib/tasks/govuk.rake', __dir__) unless defined?(GovukHelpers)
+load File.expand_path('../../lib/tasks/nhsuk.rake', __dir__) unless defined?(NhsukHelpers)
 
 class FrontendRakeTest < ActiveSupport::TestCase
   [GovukHelpers, NhsukHelpers].each do |helpers|
@@ -14,6 +15,11 @@ class FrontendRakeTest < ActiveSupport::TestCase
       ["5.11.1\nunknown", "unknown\n5.11.1", "5.11.1\n"].each do |version|
         assert_raises(RuntimeError) { helpers.validate_version(version, 'brand') }
       end
+    end
+
+    test "#{helpers} installs without a shell" do
+      helpers.expects(:system).with('npm', 'install', 'brand-frontend@5.11.1').returns(true)
+      helpers.npm_install('5.11.1', 'brand')
     end
   end
 end
