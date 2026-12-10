@@ -6,6 +6,7 @@ load "rails/tasks/engine.rake"
 load "rails/tasks/statistics.rake"
 
 require "bundler/gem_tasks"
+require 'way_of_working/tasks'
 require 'ndr_dev_support/tasks'
 
 # This class is responsible for building the JavaScript for the design system.
