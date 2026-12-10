@@ -18,5 +18,7 @@ jobs:
           persist-credentials: false
       - name: Set up Node via mise
         uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+      - name: Install alex from package-lock.json
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Run alex
-        run: npx --yes alex@11.0.1 --why
+        run: npx --no-install alex --why
