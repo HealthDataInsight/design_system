@@ -41,7 +41,6 @@
     display: block;
   }
 }
-
 .app-site-search__wrapper {
   display: block;
   position: relative;
@@ -53,10 +52,9 @@
   height: 40px;
   margin-bottom: 0; // BUG: Safari 10 on macOS seems to add an implicit margin.
   padding: 5px;
-  border: 2px solid #fff;
+  border: 2px solid #ffffff;
   border-radius: 0; // Safari 10 on iOS adds implicit border rounding.
   font-size: 16px;
-
   &::placeholder {
     color: #505a5f;
   }
@@ -81,7 +79,6 @@
 .app-example__copy-button {
   @extend .govuk-button;
   @extend .govuk-button--inverse;
-
   font-size: 0.875rem;
   line-height: 1.25;
   margin: 0;

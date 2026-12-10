@@ -73,16 +73,14 @@ ENABLE_LINTERS: # All other linters will be disabled by default
   - YAML_V8R
   - YAML_YAMLLINT
 
-# Run the project's own eslint and stylelint with their repo configs (the same as
-# `npm run lint`). MegaLinter's bundled copies can't resolve the configs' plugins
-# (neostandard, stylelint-config-standard-scss).
+# Run the project's own eslint and eslint.config.js (the same as `npx eslint`).
+# MegaLinter's bundled eslint can't resolve the config's plugins (neostandard etc.).
 # --include=dev because the MegaLinter image sets NODE_ENV=production.
-PRE_COMMANDS:
+JAVASCRIPT_ES_PRE_COMMANDS:
   - command: npm ci --include=dev --ignore-scripts --no-audit --no-fund
     cwd: workspace
     continue_if_failed: false
 JAVASCRIPT_ES_CLI_EXECUTABLE: ["node_modules/.bin/eslint"]
-CSS_STYLELINT_CLI_EXECUTABLE: ["node_modules/.bin/stylelint"]
 
 SHOW_ELAPSED_TIME: false
 FILEIO_REPORTER: false

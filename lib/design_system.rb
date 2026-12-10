@@ -4,7 +4,6 @@ loader = Zeitwerk::Loader.for_gem
 
 # Avoid loading test helpers by default
 loader.ignore("#{__dir__}/design_system/*/test_helpers")
-loader.ignore("#{__dir__}/tasks") # rake task helpers, loaded by the .rake files
 
 loader.setup
 
