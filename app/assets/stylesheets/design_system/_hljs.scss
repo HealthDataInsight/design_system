@@ -15,6 +15,7 @@
 .hljs {
   /* var(--highlight-color) */
   color: #2f3337;
+
   /* var(--highlight-bg) */
   background: #f6f6f6;
 }
@@ -80,7 +81,7 @@
   color: #015692;
 }
 
-.hljs-built_in,
+.hljs-built_in, /* stylelint-disable-line selector-class-pattern -- highlight.js class name */
 .hljs-title,
 .hljs-literal {
   /* var(--highlight-literal) */
