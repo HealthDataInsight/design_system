@@ -87,7 +87,7 @@ way_of_working new decision_record "Use Markdown Any Decision Records"
 **Supersede existing ADR:**
 
 1. Create new ADR
-2. Update old ADR status to "superseded by [0XXX-new-title.md](0XXX-new-title.md)"
+2. Update old ADR status to "superseded by `0XXX-new-title.md`"
 3. Explain what changed in new ADR
 
 ## Enforcement

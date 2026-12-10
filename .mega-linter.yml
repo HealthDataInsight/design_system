@@ -75,14 +75,22 @@ ENABLE_LINTERS: # All other linters will be disabled by default
 
 # Run the project's own eslint and eslint.config.js (the same as `npx eslint`).
 # MegaLinter's bundled eslint can't resolve the config's plugins (neostandard etc.).
+# --include=dev because the MegaLinter image sets NODE_ENV=production.
 JAVASCRIPT_ES_PRE_COMMANDS:
-  - command: npm ci --ignore-scripts --no-audit --no-fund
+  - command: npm ci --include=dev --ignore-scripts --no-audit --no-fund
     cwd: workspace
     continue_if_failed: false
-JAVASCRIPT_ES_CLI_EXECUTABLE: node_modules/.bin/eslint
+JAVASCRIPT_ES_CLI_EXECUTABLE: ["node_modules/.bin/eslint"]
 
 SHOW_ELAPSED_TIME: false
 FILEIO_REPORTER: false
 FAIL_IF_MISSING_LINTER_IN_FLAVOR: true
 # DISABLE_ERRORS: true # Uncomment if you want MegaLinter to detect
 # errors but not block CI to pass
+
+# Vendored/built third-party assets (basenames, matched at any depth). Update the
+# frontend versions here when running app:make_govuk / app:make_nhsuk.
+ADDITIONAL_EXCLUDED_DIRECTORIES:
+  - static # public/design_system/static
+  - govuk-frontend-5.11.1
+  - nhsuk-frontend-10.3.1

@@ -1,4 +1,7 @@
 {
+  "name": "design_system",
+  "version": "0.0.0",
+  "private": true,
   "dependencies": {
     "@stimulus-components/timeago": "^5.0.2",
     "date-fns": "^4.1.0",
