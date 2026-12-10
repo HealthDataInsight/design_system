@@ -94,3 +94,6 @@ ADDITIONAL_EXCLUDED_DIRECTORIES:
   - static # public/design_system/static
   - govuk-frontend-5.11.1
   - nhsuk-frontend-10.3.1
+
+# Lockfile funding URLs (e.g. patreon.com) reject bots with 403s.
+SPELL_LYCHEE_FILTER_REGEX_EXCLUDE: package-lock\.json$
