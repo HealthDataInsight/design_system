@@ -3,6 +3,6 @@
   "version": "0.0.0",
   "private": true,
   "dependencies": {
-    "cypress": "^16.5.1"
+    "cypress": "^13.9.0"
   }
 }
