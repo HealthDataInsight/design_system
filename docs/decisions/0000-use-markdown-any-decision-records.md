@@ -1,3 +1,7 @@
+---
+nav_order: 0
+parent: Decision Records
+---
 # Use Markdown Any Decision Records
 
 ## Context and Problem Statement
