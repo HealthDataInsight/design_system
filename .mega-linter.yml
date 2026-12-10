@@ -76,7 +76,7 @@ ENABLE_LINTERS: # All other linters will be disabled by default
 # Run the project's own eslint and eslint.config.js (the same as `npx eslint`).
 # MegaLinter's bundled eslint can't resolve the config's plugins (neostandard etc.).
 JAVASCRIPT_ES_PRE_COMMANDS:
-  - command: npm ci --ignore-scripts --no-audit --no-fund
+  - command: npm ci --include=dev --ignore-scripts --no-audit --no-fund
     cwd: workspace
     continue_if_failed: false
 JAVASCRIPT_ES_CLI_EXECUTABLE:
