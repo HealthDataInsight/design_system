@@ -1,0 +1,88 @@
+---
+# Configuration file for MegaLinter
+# See all available variables at https://megalinter.io/latest/configuration/
+# and in linters documentation
+
+APPLY_FIXES: none # all, none, or list of linter keys
+ENABLE_LINTERS: # All other linters will be disabled by default
+  - ACTION_ACTIONLINT
+  - API_SPECTRAL
+  - ARM_ARM_TTK
+  - BASH_EXEC
+  - BASH_SHELLCHECK
+  - BASH_SHFMT
+  - BICEP_BICEP_LINTER
+  - C_CLANG_FORMAT
+  - C_CPPCHECK
+  - C_CPPLINT
+  - CLOUDFORMATION_CFN_LINT
+  - COPYPASTE_JSCPD
+  - CPP_CLANG_FORMAT
+  - CPP_CPPCHECK
+  - CPP_CPPLINT
+  - CSS_SCSSLINT
+  - CSS_STYLELINT
+  - DOCKERFILE_HADOLINT
+  - ENV_DOTENV_LINTER
+  - GHERKIN_GHERKIN_LINT
+  - GRAPHQL_GRAPHQL_SCHEMA_LINTER
+  - HTML_DJLINT
+  - HTML_HTMLHINT
+  - JAVASCRIPT_ES
+  - JSON_JSONLINT
+  - JSON_NPM_PACKAGE_JSON_LINT
+  - JSON_PRETTIER
+  - JSON_V8R
+  - KOTLIN_DETEKT
+  - KOTLIN_KTLINT
+  - MARKDOWN_MARKDOWN_TABLE_FORMATTER
+  - MARKDOWN_MARKDOWNLINT
+  - PROTOBUF_PROTOLINT
+  - PYTHON_BANDIT
+  - PYTHON_BLACK
+  - PYTHON_FLAKE8
+  - PYTHON_ISORT
+  - PYTHON_MYPY
+  - PYTHON_PYLINT
+  - PYTHON_PYRIGHT
+  - PYTHON_RUFF
+  - PYTHON_RUFF_FORMAT
+  - R_LINTR
+  - REPOSITORY_CHECKOV
+  - REPOSITORY_DEVSKIM
+  - REPOSITORY_DUSTILOCK
+  - REPOSITORY_GIT_DIFF
+  - REPOSITORY_GRYPE
+  - REPOSITORY_LS_LINT
+  - REPOSITORY_SECRETLINT
+  - REPOSITORY_SEMGREP
+  - REPOSITORY_SYFT
+  - REPOSITORY_TRIVY
+  - REPOSITORY_TRIVY_SBOM
+  - REPOSITORY_TRUFFLEHOG
+  - SPELL_LYCHEE
+  - SPELL_PROSELINT
+  - SPELL_VALE
+  - SQL_SQLFLUFF
+  - SWIFT_SWIFTLINT
+  - TERRAFORM_TERRAFORM_FMT
+  - TERRAFORM_TERRAGRUNT
+  - TERRAFORM_TFLINT
+  - XML_XMLLINT
+  - YAML_PRETTIER
+  - YAML_V8R
+  - YAML_YAMLLINT
+
+# Run the project's own eslint and eslint.config.js (the same as `npx eslint`).
+# MegaLinter's bundled eslint can't resolve the config's plugins (neostandard etc.).
+JAVASCRIPT_ES_PRE_COMMANDS:
+  - command: npm ci --ignore-scripts --no-audit --no-fund
+    cwd: workspace
+    continue_if_failed: false
+JAVASCRIPT_ES_CLI_EXECUTABLE: node_modules/.bin/eslint
+
+SHOW_ELAPSED_TIME: false
+FILEIO_REPORTER: false
+FAIL_IF_MISSING_LINTER_IN_FLAVOR: true
+# DISABLE_ERRORS: true # Uncomment if you want MegaLinter to detect
+# errors but not block CI to pass
