@@ -185,7 +185,7 @@ module DesignSystem
         @brand = config.brand
 
         options[:class] = Array(options[:class])
-        options[:class] << "#{@brand}-visually-hidden"
+        options[:class] << visually_hidden_class
 
         label_hash = options.delete(:label) || {}
         label = ds_label(method, label_hash)
@@ -367,6 +367,10 @@ module DesignSystem
       end
 
       private
+
+      def visually_hidden_class
+        "#{@brand}-visually-hidden"
+      end
 
       def optional_label(method_or_value, options, fallback_text = nil)
         # We want to fallback to the default label text if no custom text is provided

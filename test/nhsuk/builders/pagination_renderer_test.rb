@@ -1,5 +1,4 @@
 require 'test_helper'
-require 'will_paginate/array'
 
 module DesignSystem
   module Nhsuk
@@ -8,6 +7,7 @@ module DesignSystem
       class PaginationRendererTest < ActionView::TestCase
         include DesignSystemHelper
         include WillPaginate::ActionView
+        include PaginationTestHelper
 
         setup do
           @brand = 'nhsuk'
@@ -16,15 +16,7 @@ module DesignSystem
         end
 
         test 'rendering nhsuk pagination' do
-          assistants = [
-            Assistant.new(title: '1'),
-            Assistant.new(title: '2')
-          ]
-
-          # Paginate the array
-          @assistants = assistants.paginate(page: params[:page], per_page: 1)
-
-          @output_buffer = ds_pagination(@assistants)
+          render_pagination(page: params[:page])
 
           assert_select('nav.nhsuk-pagination') do
             assert_select('ul.nhsuk-list.nhsuk-pagination__list') do
@@ -42,9 +34,7 @@ module DesignSystem
         end
 
         test 'caller-supplied labels are escaped' do
-          @assistants = [Assistant.new(title: '1'), Assistant.new(title: '2')].paginate(page: 1, per_page: 1)
-
-          @output_buffer = ds_pagination(@assistants, previous_label: '<b>unknown</b>', next_label: '<b>unknown</b>')
+          render_pagination(page: 1, previous_label: '<b>unknown</b>', next_label: '<b>unknown</b>')
 
           assert_select 'b', false
           assert_includes @output_buffer, '&lt;b&gt;unknown&lt;/b&gt;'

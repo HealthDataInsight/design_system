@@ -26,3 +26,6 @@ if ActiveSupport::TestCase.respond_to?(:fixture_paths=)
   ActiveSupport::TestCase.file_fixture_path = "#{File.expand_path('fixtures', __dir__)}/files"
   ActiveSupport::TestCase.fixtures :all
 end
+
+# Shared test modules and helpers
+Dir[File.expand_path('support/**/*.rb', __dir__)].each { |f| require f }
