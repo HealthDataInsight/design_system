@@ -16,3 +16,4 @@ eval_gemfile 'gemfiles/common.rb'
 # the other Rails versions exercised by CI. Rails 8.0+ requires sqlite3 >= 2.1.
 gem 'rails', '~> 8.0.0'
 gem 'sqlite3', '~> 2.1'
+gem 'way_of_working-for-hdi'

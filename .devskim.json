@@ -1,4 +1,0 @@
-{
-  "Globs": ["**/.git/**", "**/megalinter-reports/**", "**/test/dummy/config/code_safety.yml"],
-  "IgnoreRuleIds": ["DS137138", "DS162092", "DS176209"]
-}
