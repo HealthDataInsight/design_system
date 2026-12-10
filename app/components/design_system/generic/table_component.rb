@@ -1,8 +1,8 @@
 module DesignSystem
   module Generic
     # Table rendered by ds_table. Wraps a caption, header row and body rows
-    # built via the Table data object. Brands customise the shared template by
-    # overriding the table/caption/cell helpers below.
+    # built via the Table data object. Brands override markup via their own
+    # templates; cell helpers live here for reuse.
     class TableComponent < DesignSystem::BaseComponent
       def initialize(table:, **options)
         super()
@@ -11,19 +11,6 @@ module DesignSystem
       end
 
       attr_reader :table, :options
-
-      def table_options
-        { class: "#{brand}-table" }
-      end
-
-      def caption_classes
-        "#{brand}-table__caption #{brand}-table__caption--m"
-      end
-
-      # Content of a tbody cell; brands may decorate it.
-      def body_cell_content(cell, _index)
-        cell_content(cell)
-      end
 
       def cell_content(cell)
         if cell[:content].is_a?(Numeric)

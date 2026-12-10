@@ -1,7 +1,7 @@
 <%= content_tag(:div, **options) do %>
-  <%= content_tag(:table, **table_options) do %>
+  <table class="<%= brand %>-table">
     <% if table.caption %>
-      <%= content_tag(:caption, table.caption, class: caption_classes) %>
+      <caption class="<%= brand %>-table__caption <%= brand %>-table__caption--m"><%= table.caption %></caption>
     <% end %>
     <thead class="<%= brand %>-table__head" role="rowgroup">
       <tr class="<%= brand %>-table__row" role="row">
@@ -16,15 +16,15 @@
         <tr class="<%= brand %>-table__row" role="row">
           <% row.each_with_index do |cell, index| %>
             <% if index.zero? %>
-              <%= content_tag(:th, body_cell_content(cell, index),
+              <%= content_tag(:th, cell_content(cell),
                               **html_cell_options(cell, scope: 'row', class: header_classes(cell))) %>
             <% else %>
-              <%= content_tag(:td, body_cell_content(cell, index),
+              <%= content_tag(:td, cell_content(cell),
                               **html_cell_options(cell, class: data_cell_classes(cell))) %>
             <% end %>
           <% end %>
         </tr>
       <% end %>
     </tbody>
-  <% end %>
+  </table>
 <% end %>

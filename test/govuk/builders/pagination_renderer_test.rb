@@ -1,4 +1,5 @@
 require 'test_helper'
+require 'will_paginate/array'
 
 module DesignSystem
   module Govuk
@@ -7,7 +8,6 @@ module DesignSystem
       class PaginationRendererTest < ActionView::TestCase
         include DesignSystemHelper
         include WillPaginate::ActionView
-        include PaginationTestHelper
 
         setup do
           @brand = 'govuk'
@@ -16,7 +16,15 @@ module DesignSystem
         end
 
         test 'rendering govuk pagination' do
-          render_pagination(page: params[:page])
+          assistants = [
+            Assistant.new(title: '1'),
+            Assistant.new(title: '2')
+          ]
+
+          # Paginate the array
+          @assistants = assistants.paginate(page: params[:page], per_page: 1)
+
+          @output_buffer = ds_pagination(@assistants)
 
           assert_select('nav.govuk-pagination') do
             assert_select('li.govuk-pagination__item.govuk-pagination__item--current') do
@@ -33,7 +41,15 @@ module DesignSystem
         end
 
         test 'rendering govuk pagination previous page link' do
-          render_pagination(page: 2)
+          assistants = [
+            Assistant.new(title: '1'),
+            Assistant.new(title: '2')
+          ]
+
+          # Paginate the array
+          @assistants = assistants.paginate(page: 2, per_page: 1)
+
+          @output_buffer = ds_pagination(@assistants)
 
           assert_select('nav.govuk-pagination') do
             assert_select('div.govuk-pagination__prev', count: 1) do
@@ -48,11 +64,31 @@ module DesignSystem
         end
 
         test 'rendering govuk pagination has no previous page link on first page' do
-          assert_no_pagination_link('prev', page: 1)
+          assistants = [
+            Assistant.new(title: '1'),
+            Assistant.new(title: '2')
+          ]
+
+          # Paginate the array
+          @assistants = assistants.paginate(page: 1, per_page: 1)
+
+          @output_buffer = ds_pagination(@assistants)
+
+          assert_select('nav.govuk-pagination') do
+            assert_select('div.govuk-pagination__prev', count: 0)
+          end
         end
 
         test 'rendering govuk pagination next page link' do
-          render_pagination(page: 1)
+          assistants = [
+            Assistant.new(title: '1'),
+            Assistant.new(title: '2')
+          ]
+
+          # Paginate the array
+          @assistants = assistants.paginate(page: 1, per_page: 1)
+
+          @output_buffer = ds_pagination(@assistants)
 
           assert_select('nav.govuk-pagination') do
             assert_select('div.govuk-pagination__next', count: 1) do
@@ -67,12 +103,28 @@ module DesignSystem
         end
 
         test 'rendering govuk pagination has no next page link on last page' do
-          assert_no_pagination_link('next', page: 2)
+          assistants = [
+            Assistant.new(title: '1'),
+            Assistant.new(title: '2')
+          ]
+
+          # Paginate the array
+          @assistants = assistants.paginate(page: 2, per_page: 1)
+
+          @output_buffer = ds_pagination(@assistants)
+
+          assert_select('nav.govuk-pagination') do
+            assert_select('div.govuk-pagination__next', count: 0)
+          end
         end
 
         test 'rendering govuk pagination gap as an ellipses list item inside the list' do
+          assistants = (1..25).map { |n| Assistant.new(title: n.to_s) }
+
           # Enough pages to force will_paginate to render a gap
-          render_pagination(page: 1, count: 25)
+          @assistants = assistants.paginate(page: 1, per_page: 1)
+
+          @output_buffer = ds_pagination(@assistants)
 
           assert_select('nav.govuk-pagination') do
             assert_select('ul.govuk-pagination__list') do
@@ -80,16 +132,6 @@ module DesignSystem
               assert_select('li.govuk-pagination__item.govuk-pagination__item--ellipses', count: 1)
               assert_select('span.gap', count: 0)
             end
-          end
-        end
-
-        private
-
-        def assert_no_pagination_link(direction, page:)
-          render_pagination(page: page)
-
-          assert_select('nav.govuk-pagination') do
-            assert_select("div.govuk-pagination__#{direction}", count: 0)
           end
         end
       end

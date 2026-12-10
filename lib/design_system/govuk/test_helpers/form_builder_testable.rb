@@ -158,7 +158,21 @@ module DesignSystem
               f.ds_collection_select(:department_id, Department.all, :id, :title)
             end
 
-            assert_department_select
+            assert_form_group do
+              assert_label :department_id, nil, 'What is your department?'
+
+              select = assert_select("select.#{@brand}-select").first
+              assert_equal 'assistant_department_id', select['id']
+              assert_equal 'assistant[department_id]', select['name']
+
+              options = assert_select('option')
+              assert_equal '1', options[0]['value']
+              assert_equal 'Sales', options[0].text.strip
+              assert_equal '2', options[1]['value']
+              assert_equal 'Marketing', options[1].text.strip
+              assert_equal '3', options[2]['value']
+              assert_equal 'Finance', options[2].text.strip
+            end
           end
 
           test 'ds_collection_select with hint' do
@@ -321,7 +335,14 @@ module DesignSystem
           end
 
           test 'ds_error_summary' do
-            assistant = invalid_assistant(title: '', department_id: nil)
+            assistant = Assistant.new(
+              title: '',
+              department_id: nil,
+              password: assistants(:one).password,
+              date_of_birth: assistants(:one).date_of_birth,
+              phone: assistants(:one).phone
+            )
+            assistant.valid?
 
             @output_buffer = ds_form_with(model: assistant, builder: @builder, &:ds_error_summary)
 
@@ -330,7 +351,12 @@ module DesignSystem
                 assert_select("h2.#{@brand}-error-summary__title", 'There is a problem')
                 assert_select("div.#{@brand}-error-summary__body") do
                   assert_select("ul.#{@brand}-list.#{@brand}-error-summary__list") do
-                    assert_title_and_department_error_items
+                    assert_select('li') do
+                      assert_select("a[href='#assistant_title_error']", 'Enter a title')
+                    end
+                    assert_select('li') do
+                      assert_select("a[href='#assistant_department_id_error']", 'Select a department')
+                    end
                   end
                 end
               end
@@ -338,7 +364,14 @@ module DesignSystem
           end
 
           test 'ds_error_summary with title' do
-            assistant = invalid_assistant(title: '', department_id: nil)
+            assistant = Assistant.new(
+              title: '',
+              department_id: nil,
+              password: assistants(:one).password,
+              date_of_birth: assistants(:one).date_of_birth,
+              phone: assistants(:one).phone
+            )
+            assistant.valid?
 
             @output_buffer = ds_form_with(model: assistant, builder: @builder) do |f|
               f.ds_error_summary('Oops')
@@ -348,14 +381,27 @@ module DesignSystem
               assert_select("h2.#{@brand}-error-summary__title", 'Oops')
               assert_select("div.#{@brand}-error-summary__body") do
                 assert_select("ul.#{@brand}-list.#{@brand}-error-summary__list") do
-                  assert_title_and_department_error_items
+                  assert_select('li') do
+                    assert_select("a[href='#assistant_title_error']", 'Enter a title')
+                  end
+                  assert_select('li') do
+                    assert_select("a[href='#assistant_department_id_error']", 'Select a department')
+                  end
                 end
               end
             end
           end
 
           test 'ds_error_summary with options' do
-            assistant = invalid_assistant(phone: nil, email: nil)
+            assistant = Assistant.new(
+              title: assistants(:one).title,
+              department_id: assistants(:one).department_id,
+              password: assistants(:one).password,
+              date_of_birth: assistants(:one).date_of_birth,
+              phone: nil,
+              email: nil
+            )
+            assistant.valid?
 
             @output_buffer = ds_form_with(model: assistant, builder: @builder) do |f|
               f.ds_error_summary(link_base_errors_to: :email)
@@ -376,7 +422,15 @@ module DesignSystem
           end
 
           test 'ds_error_summary with html options' do
-            assistant = invalid_assistant(phone: nil, email: nil)
+            assistant = Assistant.new(
+              title: assistants(:one).title,
+              department_id: assistants(:one).department_id,
+              password: assistants(:one).password,
+              date_of_birth: assistants(:one).date_of_birth,
+              phone: nil,
+              email: nil
+            )
+            assistant.valid?
 
             @output_buffer = ds_form_with(model: assistant, builder: @builder) do |f|
               f.ds_error_summary(class: 'geoff', 'data-foo': 'bar')
@@ -390,7 +444,15 @@ module DesignSystem
           end
 
           test 'ds_error_summary with pirate locale' do
-            assistant = invalid_assistant(phone: nil, email: nil)
+            assistant = Assistant.new(
+              title: assistants(:one).title,
+              department_id: assistants(:one).department_id,
+              password: assistants(:one).password,
+              date_of_birth: assistants(:one).date_of_birth,
+              phone: nil,
+              email: nil
+            )
+            assistant.valid?
 
             I18n.with_locale :pirate do
               @output_buffer = ds_form_with(model: assistant, builder: @builder, &:ds_error_summary)
@@ -559,16 +621,38 @@ module DesignSystem
           end
 
           test 'ds_radio_button' do
-            render_sandwich_radios
+            @output_buffer = ds_form_with(model: assistants(:one), builder: @builder) do |f|
+              f.ds_radio_buttons_fieldset(:desired_filling) do
+                f.ds_radio_button(:desired_filling, :pastrami) +
+                  f.ds_radio_button(:desired_filling, :cheddar)
+              end
+            end
 
-            assert_sandwich_fieldset do
-              assert_select("div.#{@brand}-radios[data-module='#{@brand}-radios']") do
-                assert_select("div.#{@brand}-radios__item:nth-child(1)") do
-                  assert_radio_input :desired_filling, 'pastrami'
-                end
+            assert_form_group do
+              assert_select("fieldset.#{@brand}-fieldset") do
+                legend = assert_select("legend.#{@brand}-fieldset__legend").first
+                assert_equal 'What do you want in your sandwich?', legend.text.strip
 
-                assert_select("div.#{@brand}-radios__item:nth-child(2)") do
-                  assert_radio_input :desired_filling, 'cheddar'
+                assert_select("div.#{@brand}-radios[data-module='#{@brand}-radios']") do
+                  assert_select("div.#{@brand}-radios__item:nth-child(1)") do
+                    input = assert_select("input.#{@brand}-radios__input").first
+                    assert_equal 'assistant_desired_filling_pastrami', input['id']
+                    assert_equal 'assistant[desired_filling]', input['name']
+                    assert_equal 'pastrami', input['value']
+                    assert_equal 'radio', input['type']
+
+                    assert_label :desired_filling, 'pastrami', classes: ["#{@brand}-radios__label"]
+                  end
+
+                  assert_select("div.#{@brand}-radios__item:nth-child(2)") do
+                    input = assert_select("input.#{@brand}-radios__input").first
+                    assert_equal 'assistant_desired_filling_cheddar', input['id']
+                    assert_equal 'assistant[desired_filling]', input['name']
+                    assert_equal 'cheddar', input['value']
+                    assert_equal 'radio', input['type']
+
+                    assert_label :desired_filling, 'cheddar', classes: ["#{@brand}-radios__label"]
+                  end
                 end
               end
             end
@@ -591,14 +675,26 @@ module DesignSystem
 
                 assert_select("div.#{@brand}-radios[data-module='#{@brand}-radios']") do
                   assert_select("div.#{@brand}-radios__item:nth-child(1)") do
-                    assert_radio_input :desired_filling, 'pastrami'
+                    input = assert_select("input.#{@brand}-radios__input").first
+                    assert_equal 'assistant_desired_filling_pastrami', input['id']
+                    assert_equal 'assistant[desired_filling]', input['name']
+                    assert_equal 'pastrami', input['value']
+                    assert_equal 'radio', input['type']
+
+                    assert_label :desired_filling, 'pastrami', classes: ["#{@brand}-radios__label"]
 
                     assert_hint :desired_filling, 'pastrami', 'Brined, smoked, steamed and seasoned',
                                 classes: ["#{@brand}-radios__hint"]
                   end
 
                   assert_select("div.#{@brand}-radios__item:nth-child(2)") do
-                    assert_radio_input :desired_filling, 'cheddar'
+                    input = assert_select("input.#{@brand}-radios__input").first
+                    assert_equal 'assistant_desired_filling_cheddar', input['id']
+                    assert_equal 'assistant[desired_filling]', input['name']
+                    assert_equal 'cheddar', input['value']
+                    assert_equal 'radio', input['type']
+
+                    assert_label :desired_filling, 'cheddar', classes: ["#{@brand}-radios__label"]
 
                     assert_hint :desired_filling, 'cheddar', 'A sharp, off-white natural cheese',
                                 classes: ["#{@brand}-radios__hint"]
@@ -609,31 +705,51 @@ module DesignSystem
           end
 
           test 'ds_radio_buttons_fieldset with option inline' do
-            render_sandwich_radios(inline: true)
+            @output_buffer = ds_form_with(model: assistants(:one), builder: @builder) do |f|
+              f.ds_radio_buttons_fieldset(:desired_filling, inline: true) do
+                f.ds_radio_button(:desired_filling, :pastrami) +
+                  f.ds_radio_button(:desired_filling, :cheddar)
+              end
+            end
 
-            assert_sandwich_fieldset do
-              assert_select("div.#{@brand}-radios.#{@brand}-radios--inline[data-module='#{@brand}-radios']") do
-                assert_select("div.#{@brand}-radios__item:nth-child(1)") do
-                  assert_select("input.#{@brand}-radios__input")
-                  assert_select("label.#{@brand}-label.#{@brand}-radios__label", 'Pastrami')
-                end
+            assert_form_group do
+              assert_select("fieldset.#{@brand}-fieldset") do
+                legend = assert_select("legend.#{@brand}-fieldset__legend").first
+                assert_equal 'What do you want in your sandwich?', legend.text.strip
 
-                assert_select("div.#{@brand}-radios__item:nth-child(2)") do
-                  assert_select("input.#{@brand}-radios__input")
-                  assert_select("label.#{@brand}-label.#{@brand}-radios__label", 'Cheddar')
+                assert_select("div.#{@brand}-radios.#{@brand}-radios--inline[data-module='#{@brand}-radios']") do
+                  assert_select("div.#{@brand}-radios__item:nth-child(1)") do
+                    assert_select("input.#{@brand}-radios__input")
+                    assert_select("label.#{@brand}-label.#{@brand}-radios__label", 'Pastrami')
+                  end
+
+                  assert_select("div.#{@brand}-radios__item:nth-child(2)") do
+                    assert_select("input.#{@brand}-radios__input")
+                    assert_select("label.#{@brand}-label.#{@brand}-radios__label", 'Cheddar')
+                  end
                 end
               end
             end
           end
 
           test 'ds_radio_buttons_fieldset with html options' do
-            render_sandwich_radios(class: 'geoff', 'data-foo': 'bar')
+            @output_buffer = ds_form_with(model: assistants(:one), builder: @builder) do |f|
+              f.ds_radio_buttons_fieldset(:desired_filling, class: 'geoff', 'data-foo': 'bar') do
+                f.ds_radio_button(:desired_filling, :pastrami) +
+                  f.ds_radio_button(:desired_filling, :cheddar)
+              end
+            end
 
-            assert_sandwich_fieldset do
-              assert_select("div.#{@brand}-radios.geoff[data-foo=bar][data-module='#{@brand}-radios']") do
-                assert_select("div.#{@brand}-radios__item:nth-child(1)") do
-                  assert_select("input.#{@brand}-radios__input")
-                  assert_select("label.#{@brand}-label.#{@brand}-radios__label", 'Pastrami')
+            assert_form_group do
+              assert_select("fieldset.#{@brand}-fieldset") do
+                legend = assert_select("legend.#{@brand}-fieldset__legend").first
+                assert_equal 'What do you want in your sandwich?', legend.text.strip
+
+                assert_select("div.#{@brand}-radios.geoff[data-foo=bar][data-module='#{@brand}-radios']") do
+                  assert_select("div.#{@brand}-radios__item:nth-child(1)") do
+                    assert_select("input.#{@brand}-radios__input")
+                    assert_select("label.#{@brand}-label.#{@brand}-radios__label", 'Pastrami')
+                  end
                 end
               end
             end
@@ -657,23 +773,53 @@ module DesignSystem
                 end
 
                 assert_select("div.#{@brand}-radios__item:nth-child(1)") do
-                  assert_radio_input :department_id, '1', 'Sales'
+                  radio_1 = assert_select("input.#{@brand}-radios__input").first
+                  assert_equal 'assistant_department_id_1', radio_1['id']
+                  assert_equal 'assistant[department_id]', radio_1['name']
+                  assert_equal 'radio', radio_1['type']
+                  assert_equal '1', radio_1['value']
+
+                  assert_label :department_id, '1', 'Sales', classes: ["#{@brand}-radios__label"]
                 end
 
                 assert_select("div.#{@brand}-radios__item:nth-child(2)") do
-                  assert_radio_input :department_id, '2', 'Marketing'
+                  radio_2 = assert_select("input.#{@brand}-radios__input").first
+                  assert_equal 'assistant_department_id_2', radio_2['id']
+                  assert_equal 'assistant[department_id]', radio_2['name']
+                  assert_equal 'radio', radio_2['type']
+                  assert_equal '2', radio_2['value']
+
+                  assert_label :department_id, '2', 'Marketing', classes: ["#{@brand}-radios__label"]
                 end
 
                 assert_select("div.#{@brand}-radios__item:nth-child(3)") do
-                  assert_radio_input :department_id, '3', 'Finance'
+                  radio_3 = assert_select("input.#{@brand}-radios__input").first
+                  assert_equal 'assistant_department_id_3', radio_3['id']
+                  assert_equal 'assistant[department_id]', radio_3['name']
+                  assert_equal 'radio', radio_3['type']
+                  assert_equal '3', radio_3['value']
+
+                  assert_label :department_id, '3', 'Finance', classes: ["#{@brand}-radios__label"]
                 end
 
                 assert_select("div.#{@brand}-radios__item:nth-child(4)") do
-                  assert_radio_input :department_id, '4', 'Operations'
+                  radio_4 = assert_select("input.#{@brand}-radios__input").first
+                  assert_equal 'assistant_department_id_4', radio_4['id']
+                  assert_equal 'assistant[department_id]', radio_4['name']
+                  assert_equal 'radio', radio_4['type']
+                  assert_equal '4', radio_4['value']
+
+                  assert_label :department_id, '4', 'Operations', classes: ["#{@brand}-radios__label"]
                 end
 
                 assert_select("div.#{@brand}-radios__item:nth-child(5)") do
-                  assert_radio_input :department_id, '5', 'Personnel'
+                  radio_5 = assert_select("input.#{@brand}-radios__input").first
+                  assert_equal 'assistant_department_id_5', radio_5['id']
+                  assert_equal 'assistant[department_id]', radio_5['name']
+                  assert_equal 'radio', radio_5['type']
+                  assert_equal '5', radio_5['value']
+
+                  assert_label :department_id, '5', 'Personnel', classes: ["#{@brand}-radios__label"]
                 end
               end
             end
@@ -688,7 +834,13 @@ module DesignSystem
             assert_form_group do
               assert_select("div.#{@brand}-radios.geoff[placeholder=bar]") do
                 assert_select("div.#{@brand}-radios__item") do
-                  assert_radio_input :department_id, '1', 'Sales'
+                  radio_1 = assert_select("input.#{@brand}-radios__input").first
+                  assert_equal 'assistant_department_id_1', radio_1['id']
+                  assert_equal 'assistant[department_id]', radio_1['name']
+                  assert_equal 'radio', radio_1['type']
+                  assert_equal '1', radio_1['value']
+
+                  assert_label :department_id, '1', 'Sales', classes: ["#{@brand}-radios__label"]
                 end
               end
             end
@@ -771,7 +923,21 @@ module DesignSystem
               end
             end
 
-            assert_department_select
+            assert_form_group do
+              assert_label :department_id, nil, 'What is your department?'
+
+              select = assert_select("select.#{@brand}-select").first
+              assert_equal 'assistant_department_id', select['id']
+              assert_equal 'assistant[department_id]', select['name']
+
+              options = assert_select('option')
+              assert_equal '1', options[0]['value']
+              assert_equal 'Sales', options[0].text.strip
+              assert_equal '2', options[1]['value']
+              assert_equal 'Marketing', options[1].text.strip
+              assert_equal '3', options[2]['value']
+              assert_equal 'Finance', options[2].text.strip
+            end
           end
 
           test 'ds_submit' do
@@ -975,14 +1141,26 @@ module DesignSystem
           end
 
           test 'suppresses inline error when suppress_error is true' do
-            render_invalid_title_field(:ds_text_field, suppress_error: true)
+            @assistant = Assistant.new
+            assert_not @assistant.valid?
+            assert @assistant.errors[:title].any?, 'Title should have errors'
+
+            @output_buffer = ds_form_with(model: @assistant, builder: @builder, url: '#') do |f|
+              f.ds_text_field(:title, label: { text: 'Title' }, suppress_error: true)
+            end
 
             # Assert that the inline error message is NOT present
             assert_select_from(@output_buffer, "p.#{@brand}-error-message", count: 0)
           end
 
           test 'shows inline error when suppress_error is false' do
-            render_invalid_title_field(:govuk_text_field, suppress_error: false)
+            @assistant = Assistant.new
+            assert_not @assistant.valid?
+            assert @assistant.errors[:title].any?, 'Title should have errors'
+
+            @output_buffer = ds_form_with(model: @assistant, builder: @builder, url: '#') do |f|
+              f.govuk_text_field(:title, label: { text: 'Title' }, suppress_error: false)
+            end
 
             # Assert that the inline error message IS present
             @assistant.errors[:title].first
@@ -1137,80 +1315,6 @@ module DesignSystem
           end
 
           private
-
-          def assert_department_select
-            assert_form_group do
-              assert_label :department_id, nil, 'What is your department?'
-
-              select = assert_select("select.#{@brand}-select").first
-              assert_equal 'assistant_department_id', select['id']
-              assert_equal 'assistant[department_id]', select['name']
-
-              options = assert_select('option')
-              [%w[1 Sales], %w[2 Marketing], %w[3 Finance]].each_with_index do |(value, text), i|
-                assert_equal value, options[i]['value']
-                assert_equal text, options[i].text.strip
-              end
-            end
-          end
-
-          # An assistant based on fixture :one, with attrs overridden, after validation
-          def invalid_assistant(**attrs)
-            one = assistants(:one)
-            assistant = Assistant.new(title: one.title, department_id: one.department_id, password: one.password,
-                                      date_of_birth: one.date_of_birth, phone: one.phone, **attrs)
-            assistant.valid?
-            assistant
-          end
-
-          def assert_title_and_department_error_items
-            assert_select('li') do
-              assert_select("a[href='#assistant_title_error']", 'Enter a title')
-            end
-            assert_select('li') do
-              assert_select("a[href='#assistant_department_id_error']", 'Select a department')
-            end
-          end
-
-          def render_sandwich_radios(**options)
-            @output_buffer = ds_form_with(model: assistants(:one), builder: @builder) do |f|
-              f.ds_radio_buttons_fieldset(:desired_filling, **options) do
-                f.ds_radio_button(:desired_filling, :pastrami) +
-                  f.ds_radio_button(:desired_filling, :cheddar)
-              end
-            end
-          end
-
-          def assert_sandwich_fieldset
-            assert_form_group do
-              assert_select("fieldset.#{@brand}-fieldset") do
-                legend = assert_select("legend.#{@brand}-fieldset__legend").first
-                assert_equal 'What do you want in your sandwich?', legend.text.strip
-
-                yield
-              end
-            end
-          end
-
-          def assert_radio_input(method, value, label_text = nil)
-            input = assert_select("input.#{@brand}-radios__input").first
-            assert_equal "assistant_#{method}_#{value}", input['id']
-            assert_equal "assistant[#{method}]", input['name']
-            assert_equal 'radio', input['type']
-            assert_equal value, input['value']
-
-            assert_label method, value, label_text, classes: ["#{@brand}-radios__label"]
-          end
-
-          def render_invalid_title_field(method, suppress_error:)
-            @assistant = Assistant.new
-            assert_not @assistant.valid?
-            assert @assistant.errors[:title].any?, 'Title should have errors'
-
-            @output_buffer = ds_form_with(model: @assistant, builder: @builder, url: '#') do |f|
-              f.public_send(method, :title, label: { text: 'Title' }, suppress_error:)
-            end
-          end
 
           # Helper to use assert_select on a string of HTML output
           def assert_select_from(html_output, ...)
