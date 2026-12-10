@@ -158,7 +158,7 @@ class AssistantTest < ActiveSupport::TestCase
     refute assistant.valid?
     assert_includes assistant.errors.details[:website], error: :invalid, value: 'not a website'
 
-    assistant.website = 'http://www.example.com'
+    assistant.website = 'https://www.example.com'
     assistant.valid?
     assert_empty assistant.errors.details[:website]
   end
