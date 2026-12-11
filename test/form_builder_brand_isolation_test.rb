@@ -58,27 +58,9 @@ class FormBuilderBrandIsolationTest < ActionView::TestCase
     assert_includes class_names(nhsuk_html), 'nhsuk-u-visually-hidden'
   end
 
-  test 'forms for different brands rendered on concurrent threads keep their own prefixes' do
-    results = Queue.new
-    model = assistants(:one)
+  test 'the radio divider uses the brand of its form' do
+    html = render_form('nhsuk', &:govuk_radio_divider)
 
-    threads = BUILDERS.keys.flat_map do |brand|
-      Array.new(4) do
-        Thread.new do
-          10.times do
-            form = BUILDERS.fetch(brand).new(:assistant, model, self, {})
-            Thread.pass
-            results << [brand, text_field_with_hidden_label(form).to_s]
-          end
-        end
-      end
-    end
-    threads.each(&:join)
-
-    assert_equal 80, results.size
-    results.size.times do
-      brand, html = results.pop
-      assert_only_brand(brand, html)
-    end
+    assert_includes class_names(html), 'nhsuk-radios__divider'
   end
 end

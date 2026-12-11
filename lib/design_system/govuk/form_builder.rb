@@ -14,6 +14,11 @@ module DesignSystem
 
       # Radio and checkbox dividers aren't supported yet, see #326
 
+      # The gem reads its global config.brand here; use this form's brand instead.
+      def govuk_radio_divider(text = config.default_radio_divider_text)
+        tag.div(text, class: "#{brand}-radios__divider")
+      end
+
       # Same interface as ActionView::Helpers::FormHelper.check_box, but with label automatically added.
       def ds_check_box(method, options = {}, checked_value = '1', unchecked_value = '0')
         value = checked_value == '1' ? true : checked_value
