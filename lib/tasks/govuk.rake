@@ -101,7 +101,6 @@ task :make_govuk, [:version] do |_t, args|
   # An explicit version is required so each vendored upgrade is a deliberate, reviewable choice.
   version = args[:version]
   GovukHelpers.validate_version(version, brand)
-  GovukHelpers.remove_existing_versions(brand)
 
   temp_dir = Dir.mktmpdir("#{brand}-frontend")
   begin
@@ -109,6 +108,8 @@ task :make_govuk, [:version] do |_t, args|
       GovukHelpers.npm_install(version, brand)
     end
 
+    # Only clear the vendored copy once the new version has installed successfully.
+    GovukHelpers.remove_existing_versions(brand)
     GovukHelpers.setup_directories(version, brand)
     GovukHelpers.copy_scss_files(temp_dir, version, brand)
     GovukHelpers.copy_assets_files(temp_dir, version, brand)

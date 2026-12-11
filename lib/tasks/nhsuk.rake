@@ -93,7 +93,6 @@ task :make_nhsuk, [:version] do |_t, args|
   # An explicit version is required so each vendored upgrade is a deliberate, reviewable choice.
   version = args[:version]
   NhsukHelpers.validate_version(version, brand)
-  NhsukHelpers.remove_existing_versions(brand)
 
   temp_dir = Dir.mktmpdir("#{brand}-frontend")
   begin
@@ -101,6 +100,8 @@ task :make_nhsuk, [:version] do |_t, args|
       NhsukHelpers.npm_install(version, brand)
     end
 
+    # Only clear the vendored copy once the new version has installed successfully.
+    NhsukHelpers.remove_existing_versions(brand)
     NhsukHelpers.setup_directories(version, brand)
     NhsukHelpers.copy_scss_files(temp_dir, version, brand)
     NhsukHelpers.copy_assets_files(temp_dir, version, brand)

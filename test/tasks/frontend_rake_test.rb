@@ -34,6 +34,12 @@ class FrontendRakeTest < ActiveSupport::TestCase
 
       assert_no_match(/npm view/, task_source)
     end
+
+    test "make_#{brand} only removes the existing version after a successful install" do
+      task_source = File.read(File.expand_path("../../lib/tasks/#{brand}.rake", __dir__))
+
+      assert_operator task_source.index('Helpers.npm_install('), :<, task_source.index('Helpers.remove_existing_versions(')
+    end
   end
 
   test 'js:build installs from the lockfile without lifecycle scripts' do
