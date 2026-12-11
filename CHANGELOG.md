@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `ds_pagination` now HTML-escapes `previous_label`/`next_label` unless they are `html_safe`.
 - `ds_render_template` now raises `ArgumentError` for an unregistered brand or a layout other than `application`,
   `full_page` or `left_panel`.
+- `make_govuk` and `make_nhsuk` now require an explicit version and install it with `--ignore-scripts`.
+- `js:build` now installs dependencies with `npm ci --ignore-scripts`.
 - `ds_start_button` now adds caller-supplied classes to its own, and ignores caller `href` and `role` overrides.
 
 ### Fixed

@@ -1,2 +1,6 @@
 [settings]
 idiomatic_version_file_enable_tools = ['ruby']
+
+[tasks.test]
+description = 'Run the test suite (as CI does)'
+run = 'bin/rails test'
