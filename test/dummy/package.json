@@ -1,5 +1,8 @@
 {
+  "name": "design_system-dummy",
+  "version": "0.0.0",
+  "private": true,
   "dependencies": {
-    "cypress": "^13.9.0"
+    "cypress": "^16.5.1"
   }
 }

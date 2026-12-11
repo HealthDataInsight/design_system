@@ -1,15 +1,25 @@
 {
+  "name": "design_system",
+  "version": "0.0.0",
+  "private": true,
   "dependencies": {
     "@stimulus-components/timeago": "^5.0.2",
     "date-fns": "^4.1.0",
     "highlight.js": "^11.11.1"
   },
   "devDependencies": {
-    "esbuild": "^0.25.5"
+    "alex": "^11.0.1",
+    "esbuild": "^0.25.5",
+    "eslint": "^10.16.0",
+    "eslint-plugin-cypress": "^7.2.1",
+    "globals": "^17.15.0",
+    "neostandard": "^0.14.2"
   },
   "scripts": {
     "build": "bundle exec rake js:build",
-    "build:watch": "bundle exec rake js:watch"
+    "build:watch": "bundle exec rake js:watch",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
   },
   "license": "MIT",
   "bugs": {

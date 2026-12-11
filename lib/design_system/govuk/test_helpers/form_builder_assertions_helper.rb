@@ -37,7 +37,7 @@ module DesignSystem
         end
 
         # Asserts the presence and attributes of a label
-        # TODO: support special labels like checkbox_label?
+        # Checkbox and radio labels need their class passed in classes:, see #327
         def assert_label(field = nil, value = nil, text = nil, model: 'assistant', classes: [])
           selector = if value
                        "label.#{@brand}-label[for='#{model}_#{field}_#{value}']"
