@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The generic pagination renderer now derives its arrow icon classes from the brand, not from NHS.UK.
 - GOV.UK and NHS layout scripts now carry the CSP nonce, so they run under a nonce-based `script-src`.
 - `DesignSystem::Branded` methods are no longer routable as controller actions.
 
