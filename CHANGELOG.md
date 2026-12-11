@@ -156,25 +156,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.9.5] - 2025-12-15
 
-## Fixed
+### Fixed
 
 - Check that the consuming app is using importmap before configuring it
 
 ## [0.9.4] - 2025-12-09
 
-## Fixed
+### Fixed
 
 - Load the Branded concern before each request (in development)
 
 ## [0.9.3] - 2025-10-13
 
-## Fixed
+### Fixed
 
 - Reverting the ignoring of all.rb autoloading via Zeitwerk.
 
 ## [0.9.2] - 2025-10-08
 
-## Fixed
+### Fixed
 
 - Adding a stub class for all.rb to make zeitwerk happy
 
