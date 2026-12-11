@@ -21,6 +21,10 @@ module NhsukHelpers
     end
   end
 
+  def self.npm_install(version, brand)
+    system('npm', 'install', "#{brand}-frontend@#{version}")
+  end
+
   def self.update_version_in_file(file_path, version, brand)
     content = File.read(file_path)
     content.gsub!(/#{brand}-frontend-\d+\.\d+\.\d+/, versioned_dir(version, brand))
@@ -28,7 +32,7 @@ module NhsukHelpers
   end
 
   def self.validate_version(version, brand)
-    return if version&.match(/^\d+\.\d+\.\d+$/)
+    return if version&.match?(/\A\d+\.\d+\.\d+\z/)
 
     raise "Please provide a version number in the format x.x.x (e.g., rake app:make_#{brand}\\[9.3.0\\])"
   end
@@ -91,7 +95,7 @@ task :make_nhsuk, [:version] do |_t, args|
   temp_dir = Dir.mktmpdir("#{brand}-frontend")
   begin
     Dir.chdir(temp_dir) do
-      system("npm install #{brand}-frontend@#{version}")
+      NhsukHelpers.npm_install(version, brand)
     end
 
     NhsukHelpers.setup_directories(version, brand)

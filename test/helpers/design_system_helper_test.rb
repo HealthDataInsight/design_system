@@ -69,4 +69,20 @@ class DesignSystemHelperTest < ActionView::TestCase
     assert_select('form[action="/reset_password"]')
     assert_select('form button', text: 'Submit')
   end
+
+  test 'ds_render_template rejects unregistered brands and unknown layouts' do
+    controller.stubs(brand: 'unknown')
+    assert_raises(ArgumentError) { ds_render_template }
+
+    controller.stubs(brand: 'govuk')
+    assert_raises(ArgumentError) { ds_render_template('unknown') }
+  end
+
+  test 'ds_start_button keeps its own classes, href and role' do
+    controller.stubs(brand: 'govuk')
+
+    @output_buffer = ds_start_button('Start', '/start', class: 'extra', href: '/unknown', role: 'link')
+
+    assert_select 'a.govuk-button.govuk-button--start.extra[href="/start"][role="button"]'
+  end
 end

@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Moved the `alert_and_notice` partial from `app/views/layouts/` to `app/views/shared/`; apps that override it must move their copy to match.
 - The NHS header search box now submits its terms as `q`, matching GOV.UK; apps reading `params['search-field']`
   must read `params[:q]` instead.
+- `ds_pagination` now HTML-escapes `previous_label`/`next_label` unless they are `html_safe`.
+- `ds_render_template` now raises `ArgumentError` for an unregistered brand or a layout other than `application`,
+  `full_page` or `left_panel`.
+- `ds_start_button` now adds caller-supplied classes to its own, and ignores caller `href` and `role` overrides.
 
 ### Fixed
 
@@ -19,6 +23,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   give a form another brand's CSS classes. Each form builder now keeps its own brand.
 - Fixed `ds_summary_card` taking its brand from the controller rather than its own class.
 - Fixed the generic `PaginationRenderer` hard-coding `nhsuk-` arrow icon modifier classes.
+- GOV.UK and NHS layout scripts now carry the CSP nonce, so they run under a nonce-based `script-src`.
+- `DesignSystem::Branded` methods are no longer routable as controller actions.
+
+### Security
+
+- `make_govuk` and `make_nhsuk` now anchor version validation to the whole string (`\A...\z`) and call
+  `npm install` without a shell, so a multi-line version argument can no longer run extra shell commands.
 
 ## [0.17.0] - 2026-11-04
 

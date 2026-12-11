@@ -3,12 +3,18 @@ module DesignSystem
   module Branded
     extend ActiveSupport::Concern
 
-    included do
-      attr_reader :navigation_items
-      attr_reader :footer_links
-      attr_accessor :copyright_notice
-      attr_writer :govuk_footer_elements
+    # Public so host code can call them (e.g. `controller.navigation_items`), but never routable as actions.
+    class_methods do
+      def action_methods
+        super - Branded.public_instance_methods.map(&:to_s)
+      end
+    end
 
+    attr_reader :navigation_items, :footer_links
+    attr_accessor :copyright_notice
+    attr_writer :govuk_footer_elements
+
+    included do
       helper DesignSystemHelper
       helper_method :ds_root_path
     end

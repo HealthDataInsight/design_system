@@ -26,7 +26,12 @@ module DesignSystemHelper
     form_with(model:, scope:, url:, format:, builder: ds_form_builder, **options, &)
   end
 
+  DS_LAYOUTS = %w[application full_page left_panel].freeze
+
   def ds_render_template(design_system_layout = 'application')
+    raise ArgumentError, "Unknown brand: #{brand}" unless DesignSystem::Registry.registered?(brand)
+    raise ArgumentError, "Unknown layout: #{design_system_layout}" unless DS_LAYOUTS.include?(design_system_layout.to_s)
+
     @design_system_layout = design_system_layout
     render(template: "layouts/#{brand}/#{design_system_layout}")
   end
@@ -73,8 +78,9 @@ module DesignSystemHelper
   def ds_pagination(collection = nil, options = {})
     defaults = {
       renderer: DesignSystem::Registry.builder(brand, 'pagination_renderer', self),
-      previous_label: '&laquo; Previous',
-      next_label: 'Next &raquo;'
+      # Labels are HTML-escaped unless html_safe, so callers must opt in to markup.
+      previous_label: '&laquo; Previous'.html_safe,
+      next_label: 'Next &raquo;'.html_safe
     }
 
     will_paginate(collection, defaults.merge!(options))

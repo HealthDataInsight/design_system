@@ -18,9 +18,9 @@
     <%= yield :head %>
   </head>
 <body class="govuk-template__body" data-test="My value" data-other="report:details" data-ds-brand="<%= brand %>" data-ds-layout="<%= @design_system_layout %>">
-  <script>
+  <%= javascript_tag nonce: true do %>
     document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');
-  </script>
+  <% end %>
   <% if false %>
   <form action="/form-handler" method="post" novalidate>
     <div class="govuk-cookie-banner" data-nosnippet role="region" aria-label="Cookies on [name of service]">
@@ -203,13 +203,13 @@
       </div>
     </div>
   </footer>
-  <script type="module" src="/design_system/static/govuk-frontend-5.11.1/govuk-frontend.min.js"></script>
-  <script type="module">
+  <%= javascript_include_tag "/design_system/static/govuk-frontend-5.11.1/govuk-frontend.min.js", type: "module", nonce: true %>
+  <%= javascript_tag type: "module", nonce: true do %>
     import {
       initAll
     } from '/design_system/static/govuk-frontend-5.11.1/govuk-frontend.min.js'
     initAll()
-  </script>
+  <% end %>
 </body>
 
 </html>
