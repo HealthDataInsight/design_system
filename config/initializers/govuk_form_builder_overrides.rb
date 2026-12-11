@@ -36,6 +36,18 @@ module GOVUKDesignSystemFormBuilder
         build_id('')
       end
     end
+
+    private
+
+    # Resolves the CSS class prefix from the builder that is rendering this
+    # element rather than from the gem's process-global +config.brand+, so
+    # concurrent requests for different brands cannot see each other's prefix.
+    def brand(override = nil)
+      return override if override
+      return @builder.brand if @builder.respond_to?(:brand)
+
+      config.brand
+    end
   end
 
   module Elements

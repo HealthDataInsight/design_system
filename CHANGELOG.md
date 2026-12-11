@@ -18,6 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - The generic pagination renderer now derives its arrow icon classes from the brand, not from NHS.UK.
+- Form builders no longer write their brand into the gem-wide `GOVUKDesignSystemFormBuilder.config.brand`, so concurrent
+  requests for different brands can no longer render each other's CSS class prefixes.
 - GOV.UK and NHS layout scripts now carry the CSP nonce, so they run under a nonce-based `script-src`.
 - `DesignSystem::Branded` methods are no longer routable as controller actions.
 

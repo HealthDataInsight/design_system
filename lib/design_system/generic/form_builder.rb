@@ -10,6 +10,10 @@ module DesignSystem
         name.split('::')[1].underscore
       end
 
+      # The brand this builder renders, used as the CSS class prefix. Elements
+      # read it from here instead of the gem's shared, process-global config.
+      delegate :brand, to: :class
+
       private
 
       # This method exposes some useful Rails magic as a helper method

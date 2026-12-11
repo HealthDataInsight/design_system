@@ -10,8 +10,6 @@ module DesignSystem
       def initialize(object_name, object, template, options)
         object_name = object_name.to_s if object_name.is_a?(Symbol)
         super
-
-        config.brand = self.class.brand
       end
 
       # Radio and checkbox dividers aren't supported yet, see #326
@@ -181,7 +179,7 @@ module DesignSystem
 
       # Same interface as ActionView::Helpers::FormHelper.hidden_field, but with label automatically added and takes a show_text option
       def ds_hidden_field(method, options = {})
-        @brand = config.brand
+        @brand = brand
 
         options[:class] = Array(options[:class])
         options[:class] << "#{@brand}-visually-hidden"
