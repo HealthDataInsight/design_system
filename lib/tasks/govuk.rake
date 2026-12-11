@@ -21,8 +21,10 @@ module GovukHelpers
     end
   end
 
+  # Lifecycle scripts are skipped: only the published dist/ files are vendored.
   def self.npm_install(version, brand)
-    system('npm', 'install', "#{brand}-frontend@#{version}")
+    system('npm', 'install', '--ignore-scripts', '--no-audit', '--no-fund', "#{brand}-frontend@#{version}",
+           exception: true)
   end
 
   def self.update_version_in_file(file_path, version, brand)
@@ -96,7 +98,8 @@ desc 'Update the GOVUK frontend to a specific version'
 task :make_govuk, [:version] do |_t, args|
   brand = 'govuk'
 
-  version = args[:version] || `npm view #{brand}-frontend version`.strip
+  # An explicit version is required so each vendored upgrade is a deliberate, reviewable choice.
+  version = args[:version]
   GovukHelpers.validate_version(version, brand)
   GovukHelpers.remove_existing_versions(brand)
 
@@ -118,9 +121,6 @@ task :make_govuk, [:version] do |_t, args|
 
     puts "Bumped #{brand.upcase} frontend to #{GovukHelpers.semantic_version(version)}"
   ensure
-    Dir.chdir(Dir.pwd) do
-      system("npm uninstall #{brand}-frontend")
-    end
     FileUtils.remove_entry_secure(temp_dir)
   end
 end
