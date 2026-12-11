@@ -34,7 +34,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- The generic pagination renderer now derives its arrow icon classes from the brand, not from NHS.UK.
 - Fixed the GOVUK `PaginationRenderer` rendering the gap between page numbers as a bare `span`, which is not a
   permitted child of the pagination list and displayed no visible ellipsis. It now renders the GOV.UK ellipses list
   item.
@@ -49,7 +48,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- The generic pagination renderer now derives its arrow icon classes from the brand, not from NHS.UK.
 - Fixed an issue with the HTML generated from the GOVUK `PaginationRenderer` where `li` elements had no valid
   parent element (`ul`, `ol`, `menu`).
 
@@ -63,7 +61,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- The generic pagination renderer now derives its arrow icon classes from the brand, not from NHS.UK.
 - Fixed `ds_form_with` raising `ArgumentError: Passed nil to the :model argument` on Rails 8.0 when called without a model (e.g. with only a `url:`).
 - Fixed `ds_check_box` rendering a mangled label (e.g. `Role/made up...`) on Rails 7.2+ for values containing or ending with a dot and having no custom translation; the literal value is now shown.
 
@@ -91,7 +88,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- The generic pagination renderer now derives its arrow icon classes from the brand, not from NHS.UK.
 - Fixed radio fieldset preview components to correctly display multiple options.
 - Fixed GOV.UK `ds_summary_list` to render a single value inline instead of wrapping it in a `govuk-body` paragraph, matching the GOV.UK summary list markup (multi-value rows still use paragraphs).
 
@@ -99,14 +95,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- The generic pagination renderer now derives its arrow icon classes from the brand, not from NHS.UK.
 - Fixed notification banner content heading
 
 ## [0.13.2] - 2026-03-17
 
 ### Fixed
 
-- The generic pagination renderer now derives its arrow icon classes from the brand, not from NHS.UK.
 - Moved grid_test from lib folder to test folder
 
 ## [0.13.1] - 2026-03-13
@@ -125,7 +119,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- The generic pagination renderer now derives its arrow icon classes from the brand, not from NHS.UK.
 - Fixed issue in `ds_summary_list` where additional HTML options (such as `target`) were not supported, and resolved formatting problems when a row contained no values
 - Fixed the broken cypress test for the footer
 
@@ -147,7 +140,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- The generic pagination renderer now derives its arrow icon classes from the brand, not from NHS.UK.
 - Fixed `ds_check_box` label issue when value ends with dot
 
 ## [0.11.0] - 2026-01-16
@@ -191,7 +183,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- The generic pagination renderer now derives its arrow icon classes from the brand, not from NHS.UK.
 - Fixed Zeitwerk on_file_autoloaded issue for all.rb (by adding it to ignore list)
 
 ## [0.9.0] - 2025-10-06
@@ -210,7 +201,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- The generic pagination renderer now derives its arrow icon classes from the brand, not from NHS.UK.
 - Built the missing static JavaScript asset
 - Made the build (rake) task less brittle
 
@@ -222,7 +212,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- The generic pagination renderer now derives its arrow icon classes from the brand, not from NHS.UK.
 - Cleaned up require calls with Zeitwerk
 - DRYed up use of the CssHelper and moved it under the DesignSystem namespace
 - Moved GOVUK test helpers under the DesignSystem namespace for reuse in plugins
