@@ -16,5 +16,9 @@ module DesignSystem
       instance = DesignSystem::HelloWorld::Builders::SomeBuilder.new
       assert_equal 'hello_world', instance.brand
     end
+
+    test 'brand is also available on the class' do
+      assert_equal 'hello_world', DesignSystem::HelloWorld::Builders::SomeBuilder.brand
+    end
   end
 end

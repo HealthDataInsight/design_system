@@ -2,17 +2,10 @@ module DesignSystem
   module Generic
     # The generic version of the form builder
     class FormBuilder < ActionView::Helpers::FormBuilder
+      include DesignSystem::BrandDerivable
       include DesignSystem::Helpers::CssHelper
 
       delegate :content_tag, :tag, :safe_join, :link_to, :capture, to: :@template
-
-      def self.brand
-        name.split('::')[1].underscore
-      end
-
-      # The brand this builder renders, used as the CSS class prefix. Elements
-      # read it from here instead of the gem's shared, process-global config.
-      delegate :brand, to: :class
 
       private
 
