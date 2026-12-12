@@ -1,6 +1,10 @@
 [settings]
 idiomatic_version_file_enable_tools = ['ruby']
 
+# Node is pinned here so CI (via jdx/mise-action) and local runs use the same LTS line.
+[tools]
+node = "24"
+
 [tasks.test]
 description = 'Run the test suite (as CI does)'
 run = 'bin/rails test'

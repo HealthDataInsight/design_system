@@ -15,6 +15,7 @@ jobs:
   test_accessibility:
     name: Test Accessibility
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
@@ -23,21 +24,20 @@ jobs:
         id: setup-chrome
         uses: browser-actions/setup-chrome@latest
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: latest
-          cache: npm
-          cache-dependency-path: test/dummy/package-lock.json
-
-      - name: Install JavaScript dependencies
-        working-directory: test/dummy
-        run: npm install
-
+      # Installs the Node and Ruby versions pinned in .mise.toml and .ruby-version
       - name: Set up mise
         uses: jdx/mise-action@v2
         with:
           cache: true
+
+      # pa11y-ci is pinned in package-lock.json; scripts are skipped because
+      # puppeteer uses the Chrome installed above rather than downloading its own.
+      - name: Install JavaScript dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Install dummy app JavaScript dependencies
+        working-directory: test/dummy
+        run: npm install
 
       - name: Install Ruby dependencies
         run: |
@@ -47,14 +47,21 @@ jobs:
       - name: Prepare the database
         run: bin/rails db:setup
 
+      # Build the CSS up front so pages are styled on the first request
+      - name: Build stylesheets
+        working-directory: test/dummy
+        run: bin/rails dartsass:build
+
       - name: Start server in the background
         working-directory: test/dummy
         run: |
-          bin/dev &
-          sleep 10
+          bin/dev > /tmp/dev.log 2>&1 &
+          curl --silent --show-error --fail --output /dev/null \
+            --retry 60 --retry-delay 2 --retry-max-time 120 --retry-all-errors \
+            http://localhost:3000/ || { cat /tmp/dev.log; exit 1; }
 
       - name: Run accessibility tests
         env:
           CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
         run: |
-          npx pa11y-ci --config .github/workflows/pa11y/wcag2aa.js
+          npx --no-install pa11y-ci --config .github/workflows/pa11y/wcag2aa.js
