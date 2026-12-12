@@ -1,4 +1,5 @@
-const urls = require('./urls.json')
+const baseUrl = 'http://localhost:3000' // DevSkim: ignore DS162092 - the dummy app started by this workflow
+const urls = require('./urls.json').map((path) => baseUrl + path)
 
 // Pages where axe reports a false-positive color-contrast issue: the NHS radio/checkbox
 // control is drawn with a ::before/::after pseudo element on the label, so axe cannot

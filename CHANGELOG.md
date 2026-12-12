@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
@@ -22,7 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed form builders storing their brand in the shared `govuk_design_system_formbuilder` configuration, which could
   give a form another brand's CSS classes. Each form builder now keeps its own brand.
 - Fixed `ds_summary_card` taking its brand from the controller rather than its own class.
-- Fixed the generic `PaginationRenderer` hard-coding `nhsuk-` arrow icon modifier classes.
+- The generic pagination renderer now derives its arrow icon classes from the brand, not from NHS.UK.
 - GOV.UK and NHS layout scripts now carry the CSP nonce, so they run under a nonce-based `script-src`.
 - `DesignSystem::Branded` methods are no longer routable as controller actions.
 
@@ -162,25 +162,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.9.5] - 2025-12-15
 
-## Fixed
+### Fixed
 
 - Check that the consuming app is using importmap before configuring it
 
 ## [0.9.4] - 2025-12-09
 
-## Fixed
+### Fixed
 
 - Load the Branded concern before each request (in development)
 
 ## [0.9.3] - 2025-10-13
 
-## Fixed
+### Fixed
 
 - Reverting the ignoring of all.rb autoloading via Zeitwerk.
 
 ## [0.9.2] - 2025-10-08
 
-## Fixed
+### Fixed
 
 - Adding a stub class for all.rb to make zeitwerk happy
 

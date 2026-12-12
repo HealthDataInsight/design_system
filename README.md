@@ -1,5 +1,10 @@
 # DesignSystem
 
+<!-- Way of Working: Main Badge Holder Start -->
+![HDI Way of Working Badge](https://img.shields.io/badge/HDI_Way_of_Working-v1.0.0-%238169e3?labelColor=black)
+<!-- Way of Working: Additional Badge Holder Start -->
+<!-- Way of Working: Badge Holder End -->
+
 [![Gem Version](https://badge.fury.io/rb/design_system.svg)](https://badge.fury.io/rb/design_system)
 
 DesignSystem is an extensible Ruby on Rails engine that enables consistent, compliant web applications across design systems. It includes GOV.UK and NHS UK design systems and plugins are being developed for the National Disease Registration Service (NDRS), and Health Data Insight (HDI).
@@ -77,20 +82,14 @@ itself is dropped by the browser on submit, so use a path without one.
 ### GOVUK Frontend (currently v5.11.1)
 
 ```bash
-# Automatically fetch the latest
-bundle exec rake app:make_govuk
-
-# Update to a specific version
+# Update to a specific version (required)
 bundle exec rake app:make_govuk\[5.9.0\]
 ```
 
 ### NHSUK Frontend (currently v10.3.1)
 
 ```bash
-# Automatically fetch the latest
-bundle exec rake app:make_nhsuk
-
-# Update to a specific version
+# Update to a specific version (required)
 bundle exec rake app:make_nhsuk\[9.3.0\]
 ```
 

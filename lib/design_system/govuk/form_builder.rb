@@ -20,8 +20,7 @@ module DesignSystem
         @config ||= GOVUKDesignSystemFormBuilder.config.inheritable_copy.tap { |copy| copy.brand = brand }
       end
 
-      # TODO: will be supported in next PR
-      # dividers
+      # Radio and checkbox dividers aren't supported yet, see #326
 
       # Same interface as ActionView::Helpers::FormHelper.check_box, but with label automatically added.
       def ds_check_box(method, options = {}, checked_value = '1', unchecked_value = '0')
