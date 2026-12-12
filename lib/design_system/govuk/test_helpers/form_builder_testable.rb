@@ -1197,7 +1197,7 @@ module DesignSystem
             end
           end
 
-          def assert_fieldset(legend_text, &)
+          def assert_fieldset(legend_text)
             assert_select("fieldset.#{@brand}-fieldset") do
               legend = assert_select("legend.#{@brand}-fieldset__legend").first
               assert_equal legend_text, legend.text.strip
