@@ -75,20 +75,14 @@ bundled layouts and your own views.
 ### GOVUK Frontend (currently v5.11.1)
 
 ```bash
-# Automatically fetch the latest
-bundle exec rake app:make_govuk
-
-# Update to a specific version
+# Update to a specific version (required)
 bundle exec rake app:make_govuk\[5.9.0\]
 ```
 
 ### NHSUK Frontend (currently v10.3.1)
 
 ```bash
-# Automatically fetch the latest
-bundle exec rake app:make_nhsuk
-
-# Update to a specific version
+# Update to a specific version (required)
 bundle exec rake app:make_nhsuk\[9.3.0\]
 ```
 

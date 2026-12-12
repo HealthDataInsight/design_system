@@ -15,7 +15,8 @@ class JsBuilder
   def self.build(watch: false)
     require 'fileutils'
 
-    sh 'npm install'
+    # Install exactly what package-lock.json records, without running dependency install hooks.
+    sh 'npm ci --ignore-scripts --no-audit --no-fund'
 
     # Remove all old builds
     FileUtils.rm_rf(Dir.glob('public/design_system/static/design_system-*'))
