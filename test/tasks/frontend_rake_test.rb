@@ -29,8 +29,12 @@ class FrontendRakeTest < ActiveSupport::TestCase
   end
 
   test 'defines a make task for each brand' do
-    assert Rake::Task.task_defined?('make_govuk')
-    assert Rake::Task.task_defined?('make_nhsuk')
+    Rake.with_application do
+      silence_warnings { load File.expand_path('../../lib/tasks/frontend.rake', __dir__) }
+
+      assert Rake::Task.task_defined?('make_govuk')
+      assert Rake::Task.task_defined?('make_nhsuk')
+    end
   end
 
   test 'make_* does not fall back to the latest published version' do
