@@ -1,4 +1,4 @@
-// Code example block layout shared by every brand. Each brand sets its own colours and padding.
+/* Code example block layout shared by every brand. Each brand sets its own colours and padding. */
 .app-example__code {
   box-sizing: border-box;
   max-width: 100%;
@@ -12,8 +12,7 @@
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  overflow-x: auto;
-  overflow-y: auto;
+  overflow: auto;
   padding: 0.5rem;
 
   &:focus {
