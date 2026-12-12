@@ -70,6 +70,13 @@ end
 `ds_root_path` is exposed as a helper method, so it's available to both the
 bundled layouts and your own views.
 
+## Header search
+
+Set `@searchbar_url` in your controller to show a search box in the header. It
+submits a GET request to that URL with the search terms in the `q` parameter
+(`params[:q]`), whichever brand is in use. Any query string in `@searchbar_url`
+itself is dropped by the browser on submit, so use a path without one.
+
 ## Updating Frontends
 
 ### GOVUK Frontend (currently v5.11.1)

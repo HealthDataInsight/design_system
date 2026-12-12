@@ -32,4 +32,19 @@ class HeaderLinkTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select 'a.govuk-header__link--homepage[href="/custom-home"]'
   end
+
+  %w[nhsuk govuk].each do |brand|
+    test "#{brand} header search submits the query as q" do
+      original = ApplicationController.instance_method(:searchbar_url)
+      ApplicationController.define_method(:searchbar_url) { @searchbar_url = '/search' }
+
+      get root_path(brand:)
+
+      assert_response :success
+      assert_select 'form[action="/search"][method=get] input[type=search]', count: 1
+      assert_select 'form[action="/search"] input[type=search][name=q]', count: 1
+    ensure
+      ApplicationController.define_method(:searchbar_url, original)
+    end
+  end
 end

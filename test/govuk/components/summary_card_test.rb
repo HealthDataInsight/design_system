@@ -14,6 +14,14 @@ module DesignSystem
           @controller.stubs(:brand).returns(@brand)
         end
 
+        test 'takes its brand from its class, not the controller' do
+          @controller.stubs(:brand).returns('nhsuk')
+          @output_buffer = render(DesignSystem::Govuk::SummaryCardComponent.new(title: 'Card title'))
+
+          assert_select 'div.govuk-summary-card h2.govuk-summary-card__title', 'Card title'
+          assert_select '[class*=nhsuk]', 0
+        end
+
         test 'rendering govuk summary card with title, actions and content' do
           @output_buffer = ds_summary_card(
             title: 'University of Gloucestershire',

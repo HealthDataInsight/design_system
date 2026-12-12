@@ -8,8 +8,6 @@ module DesignSystem
     # hidden_text is appended in a visually hidden span to give the link an
     # accessible, unambiguous name (e.g. " (Karen Francis)").
     class SummaryCardComponent < DesignSystem::BaseComponent
-      include DesignSystemHelper
-
       def initialize(title:, actions: [], heading_level: 2)
         super()
         @title = title
@@ -23,6 +21,12 @@ module DesignSystem
         link_to(action[:href] || '#', class: "#{brand}-link") do
           safe_join([action[:text], render_hidden_text(action[:hidden_text])])
         end
+      end
+
+      # Renders the title through this brand's heading component; the brand comes
+      # from this component's class, like every other component, not the controller.
+      def render_heading(classes)
+        render DesignSystem::Registry.component(brand, :heading).new(title, level: heading_level, class: classes)
       end
 
       private

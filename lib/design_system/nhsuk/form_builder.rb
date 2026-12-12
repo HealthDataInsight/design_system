@@ -5,7 +5,7 @@ module DesignSystem
     class FormBuilder < DesignSystem::Govuk::FormBuilder
       # Same interface as ActionView::Helpers::FormHelper.hidden_field, but with label automatically added and takes a show_text option
       def ds_hidden_field(method, options = {})
-        @brand = config.brand
+        @brand = brand
 
         options[:class] = Array(options[:class])
         options[:class] << "#{@brand}-u-visually-hidden"
@@ -25,7 +25,7 @@ module DesignSystem
       end
 
       def ds_password_field(method, options = {})
-        @brand = config.brand
+        @brand = brand
         options[:id] = govuk_field_id(method, link_errors: true)
         password_field_options = css_class_options_merge(options,
                                                          ["#{@brand}-input",
