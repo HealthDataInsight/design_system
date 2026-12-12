@@ -58,7 +58,7 @@ jobs:
           bin/dev > /tmp/dev.log 2>&1 &
           curl --silent --show-error --fail --output /dev/null \
             --retry 60 --retry-delay 2 --retry-max-time 120 --retry-all-errors \
-            http://localhost:3000/ || { cat /tmp/dev.log; exit 1; }
+            http://localhost:3000/ || { cat /tmp/dev.log; exit 1; } # DevSkim: ignore DS162092 - the dummy app started by this workflow
 
       - name: Run accessibility tests
         env:

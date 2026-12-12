@@ -16,13 +16,7 @@ module DesignSystem
         end
 
         test 'rendering govuk pagination' do
-          assistants = [
-            Assistant.new(title: '1'),
-            Assistant.new(title: '2')
-          ]
-
-          # Paginate the array
-          @assistants = assistants.paginate(page: params[:page], per_page: 1)
+          @assistants = [Assistant.new(title: '1'), Assistant.new(title: '2')].paginate(page: params[:page], per_page: 1)
 
           @output_buffer = ds_pagination(@assistants)
 
@@ -41,13 +35,7 @@ module DesignSystem
         end
 
         test 'rendering govuk pagination previous page link' do
-          assistants = [
-            Assistant.new(title: '1'),
-            Assistant.new(title: '2')
-          ]
-
-          # Paginate the array
-          @assistants = assistants.paginate(page: 2, per_page: 1)
+          @assistants = [Assistant.new(title: '1'), Assistant.new(title: '2')].paginate(page: 2, per_page: 1)
 
           @output_buffer = ds_pagination(@assistants)
 
@@ -64,13 +52,7 @@ module DesignSystem
         end
 
         test 'rendering govuk pagination has no previous page link on first page' do
-          assistants = [
-            Assistant.new(title: '1'),
-            Assistant.new(title: '2')
-          ]
-
-          # Paginate the array
-          @assistants = assistants.paginate(page: 1, per_page: 1)
+          @assistants = [Assistant.new(title: '1'), Assistant.new(title: '2')].paginate(page: 1, per_page: 1)
 
           @output_buffer = ds_pagination(@assistants)
 
@@ -80,13 +62,7 @@ module DesignSystem
         end
 
         test 'rendering govuk pagination next page link' do
-          assistants = [
-            Assistant.new(title: '1'),
-            Assistant.new(title: '2')
-          ]
-
-          # Paginate the array
-          @assistants = assistants.paginate(page: 1, per_page: 1)
+          @assistants = [Assistant.new(title: '1'), Assistant.new(title: '2')].paginate(page: 1, per_page: 1)
 
           @output_buffer = ds_pagination(@assistants)
 
@@ -103,13 +79,7 @@ module DesignSystem
         end
 
         test 'rendering govuk pagination has no next page link on last page' do
-          assistants = [
-            Assistant.new(title: '1'),
-            Assistant.new(title: '2')
-          ]
-
-          # Paginate the array
-          @assistants = assistants.paginate(page: 2, per_page: 1)
+          @assistants = [Assistant.new(title: '1'), Assistant.new(title: '2')].paginate(page: 2, per_page: 1)
 
           @output_buffer = ds_pagination(@assistants)
 

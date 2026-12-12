@@ -6,6 +6,7 @@
 
 // Use extreme caution when making any design system level style changes or additions here.
 @use 'hljs';
+@use 'app-example';
 
 .app-header-layout {
   display: flex;
@@ -40,6 +41,7 @@
     display: block;
   }
 }
+
 .app-site-search__wrapper {
   display: block;
   position: relative;
@@ -51,9 +53,10 @@
   height: 40px;
   margin-bottom: 0; // BUG: Safari 10 on macOS seems to add an implicit margin.
   padding: 5px;
-  border: 2px solid #ffffff;
+  border: 2px solid #fff;
   border-radius: 0; // Safari 10 on iOS adds implicit border rounding.
   font-size: 16px;
+
   &::placeholder {
     color: #505a5f;
   }
@@ -71,38 +74,14 @@
 
 .app-example__code {
   background-color: #f6f6f6;
-  box-sizing: border-box;
-  max-width: 100%;
-  min-width: 0;
   padding: 10px;
   padding-top: 2.75rem;
-  position: relative;
-  width: 100%;
-}
-
-.app-example__scroll {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  overflow-x: auto;
-  overflow-y: auto;
-  padding: 0.5rem;
-
-  &:focus {
-    outline: 3px solid #fd0;
-    outline-offset: 2px;
-  }
-}
-
-.app-example__code pre {
-  margin: 0;
-  min-width: min-content;
 }
 
 .app-example__copy-button {
   @extend .govuk-button;
   @extend .govuk-button--inverse;
+
   font-size: 0.875rem;
   line-height: 1.25;
   margin: 0;

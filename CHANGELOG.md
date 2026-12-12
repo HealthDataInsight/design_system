@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `ds_render_template` now raises `ArgumentError` for an unregistered brand or a layout other than `application`,
   `full_page` or `left_panel`.
 - `ds_start_button` now adds caller-supplied classes to its own, and ignores caller `href` and `role` overrides.
+- GOV.UK and NHS.UK now share one table template, one `make_*` rake task and one set of code example styles.
 
 ### Fixed
 
