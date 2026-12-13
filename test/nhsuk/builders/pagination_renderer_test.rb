@@ -16,13 +16,7 @@ module DesignSystem
         end
 
         test 'rendering nhsuk pagination' do
-          assistants = [
-            Assistant.new(title: '1'),
-            Assistant.new(title: '2')
-          ]
-
-          # Paginate the array
-          @assistants = assistants.paginate(page: params[:page], per_page: 1)
+          @assistants = [Assistant.new(title: '1'), Assistant.new(title: '2')].paginate(page: params[:page], per_page: 1)
 
           @output_buffer = ds_pagination(@assistants)
 
