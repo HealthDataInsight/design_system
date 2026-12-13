@@ -1,6 +1,6 @@
 ---
 name: "WCAG 2.2 AA "
-on:  # yamllint disable-line rule:truthy
+on: # yamllint disable-line rule:truthy
   push:
     branches:
       - main
@@ -18,7 +18,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
       - name: Set up Chrome
         id: setup-chrome
@@ -58,7 +58,7 @@ jobs:
           bin/dev > /tmp/dev.log 2>&1 &
           curl --silent --show-error --fail --output /dev/null \
             --retry 60 --retry-delay 2 --retry-max-time 120 --retry-all-errors \
-            http://localhost:3000/ || { cat /tmp/dev.log; exit 1; }
+            http://localhost:3000/ || { cat /tmp/dev.log; exit 1; } # DevSkim: ignore DS162092 - the dummy app started by this workflow
 
       - name: Run accessibility tests
         env:

@@ -3,27 +3,6 @@ module DesignSystem
   module Nhsuk
     # The NHS version of the form builder
     class FormBuilder < DesignSystem::Govuk::FormBuilder
-      # Same interface as ActionView::Helpers::FormHelper.hidden_field, but with label automatically added and takes a show_text option
-      def ds_hidden_field(method, options = {})
-        @brand = config.brand
-
-        options[:class] = Array(options[:class])
-        options[:class] << "#{@brand}-u-visually-hidden"
-
-        label_hash = options.delete(:label) || {}
-        label = ds_label(method, label_hash)
-        show_text = options.delete(:show_text)
-
-        content_tag(:div, class: "#{@brand}-form-group") do
-          components = []
-          components << label if label
-          components << hidden_field(method, **options)
-          components << content_tag(:span, show_text, class: "#{@brand}-body-m") if show_text
-
-          safe_join(components)
-        end
-      end
-
       def ds_password_field(method, options = {})
         @brand = config.brand
         options[:id] = govuk_field_id(method, link_errors: true)
@@ -70,6 +49,10 @@ module DesignSystem
       end
 
       private
+
+      def visually_hidden_class
+        "#{@brand}-u-visually-hidden"
+      end
 
       def optional_hint(method, hint)
         return nil if hint.nil?

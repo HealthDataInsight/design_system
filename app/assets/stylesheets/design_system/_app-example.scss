@@ -1,0 +1,27 @@
+/* Code example block layout shared by every brand. Each brand sets its own colours and padding. */
+.app-example__code {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  position: relative;
+  width: 100%;
+}
+
+.app-example__scroll {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: auto;
+  padding: 0.5rem;
+
+  &:focus {
+    outline: 3px solid #fd0;
+    outline-offset: 2px;
+  }
+}
+
+.app-example__code pre {
+  margin: 0;
+  min-width: min-content;
+}
