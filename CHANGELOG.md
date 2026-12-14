@@ -24,6 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The generic pagination renderer now derives its arrow icon classes from the brand, not from NHS.UK.
 - GOV.UK and NHS layout scripts now carry the CSP nonce, so they run under a nonce-based `script-src`.
 - `DesignSystem::Branded` methods are no longer routable as controller actions.
+- `ds_collection_check_boxes` and `ds_collection_radio_buttons` now honour `include_hidden: false`; radio buttons
+  default it from `default_collection_radio_buttons_include_hidden`.
 
 ### Security
 
