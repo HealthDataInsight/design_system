@@ -14,6 +14,27 @@ module Nhsuk
       @controller.stubs(:brand).returns(@brand)
     end
 
+    test 'builders of different brands do not share or change the global gem brand' do
+      original_brand = GOVUKDesignSystemFormBuilder.config.brand
+      # Build a GOV.UK form, then an NHS form before the GOV.UK one renders,
+      # as can happen when two requests for different brands overlap.
+      govuk = DesignSystem::Govuk::FormBuilder.new(:assistant, assistants(:one), self, {})
+      nhsuk = DesignSystem::Nhsuk::FormBuilder.new(:assistant, assistants(:one), self, {})
+
+      govuk_html = Nokogiri::HTML5.fragment(govuk.ds_text_field(:title, label: { hidden: true }))
+      nhsuk_html = Nokogiri::HTML5.fragment(nhsuk.ds_text_field(:title, label: { hidden: true }))
+
+      assert_select(govuk_html, 'div.govuk-form-group input.govuk-input')
+      assert_select(govuk_html, 'label.govuk-label span.govuk-visually-hidden', 'Title')
+      assert_select(govuk_html, '[class*=nhsuk]', 0)
+
+      assert_select(nhsuk_html, 'div.nhsuk-form-group input.nhsuk-input')
+      assert_select(nhsuk_html, 'label.nhsuk-label span.nhsuk-u-visually-hidden', 'Title')
+      assert_select(nhsuk_html, '[class*=govuk]', 0)
+
+      assert_equal original_brand, GOVUKDesignSystemFormBuilder.config.brand
+    end
+
     test 'ds_password_field' do
       @output_buffer = ds_form_with(model: assistants(:one), builder: @builder) do |f|
         f.ds_password_field(:title)

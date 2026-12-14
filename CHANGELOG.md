@@ -18,6 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Fixed form builders storing their brand in the shared `govuk_design_system_formbuilder` configuration, which could
+  give a form another brand's CSS classes. Each form builder now keeps its own brand.
+- Fixed `ds_summary_card` taking its brand from the controller rather than its own class.
 - The generic pagination renderer now derives its arrow icon classes from the brand, not from NHS.UK.
 - GOV.UK and NHS layout scripts now carry the CSP nonce, so they run under a nonce-based `script-src`.
 - `DesignSystem::Branded` methods are no longer routable as controller actions.

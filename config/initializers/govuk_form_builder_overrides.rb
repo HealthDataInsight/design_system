@@ -2,6 +2,12 @@ require 'govuk_design_system_formbuilder'
 
 module GOVUKDesignSystemFormBuilder
   class Base
+    # Elements take their brand from the builder that created them (when it
+    # knows its own brand) rather than from the process-wide config.
+    def brand(override = nil)
+      override || (@builder.respond_to?(:brand) ? @builder.brand : config.brand)
+    end
+
     # Builds the values used for HTML id attributes throughout the builder
     # A monkey patch to build component identifiers in rails style (use underscores instead of dashes)
     #
