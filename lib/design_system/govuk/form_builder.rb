@@ -187,8 +187,6 @@ module DesignSystem
 
       # Same interface as ActionView::Helpers::FormHelper.hidden_field, but with label automatically added and takes a show_text option
       def ds_hidden_field(method, options = {})
-        @brand = brand
-
         options[:class] = Array(options[:class])
         options[:class] << visually_hidden_class
 
@@ -196,11 +194,11 @@ module DesignSystem
         label = ds_label(method, label_hash)
         show_text = options.delete(:show_text)
 
-        content_tag(:div, class: "#{@brand}-form-group") do
+        content_tag(:div, class: "#{brand}-form-group") do
           components = []
           components << label if label
           components << hidden_field(method, **options)
-          components << content_tag(:span, show_text, class: "#{@brand}-body-m") if show_text
+          components << content_tag(:span, show_text, class: "#{brand}-body-m") if show_text
 
           safe_join(components)
         end
@@ -374,7 +372,7 @@ module DesignSystem
       private
 
       def visually_hidden_class
-        "#{@brand}-visually-hidden"
+        "#{brand}-visually-hidden"
       end
 
       def optional_label(method_or_value, options, fallback_text = nil)
