@@ -26,6 +26,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `DesignSystem::Branded` methods are no longer routable as controller actions.
 - `ds_collection_check_boxes` and `ds_collection_radio_buttons` now honour `include_hidden: false`; radio buttons
   default it from `default_collection_radio_buttons_include_hidden`.
+- `ds_fixed_elements` no longer duplicates breadcrumbs or the back link when a collector is rendered more than once,
+  and now raises when a backlink and breadcrumbs, or a second lead paragraph, come from separate calls on one page.
+- The `ds_fixed_elements` collector's `backlink` now returns the backlink when called with no arguments, instead of
+  raising `ArgumentError`.
 
 ### Security
 

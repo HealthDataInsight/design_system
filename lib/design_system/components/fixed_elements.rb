@@ -12,7 +12,7 @@ module DesignSystem
     # markup. Backlink/breadcrumbs use content_for on the view context
     # (not inside the component, whose content_for uses a separate flow).
     class FixedElements
-      attr_reader :backlink, :breadcrumbs, :main_heading_config, :lead_paragraph_content, :form_object
+      attr_reader :breadcrumbs, :main_heading_config, :lead_paragraph_content, :form_object
 
       delegate :brand, to: :@view_context
 
@@ -21,7 +21,13 @@ module DesignSystem
         @breadcrumbs = []
       end
 
-      def backlink(label, path)
+      # Reader and writer in one, as a separate attr_reader would be overwritten:
+      # `backlink` returns it, `backlink(label, path)` sets it.
+      def backlink(*args)
+        return @backlink if args.empty?
+        raise ArgumentError, "wrong number of arguments (given #{args.size}, expected 0 or 2)" unless args.size == 2
+
+        label, path = args
         @backlink = { label: label || 'Back', path: }
       end
 
@@ -34,8 +40,12 @@ module DesignSystem
       end
 
       def lead_paragraph(text = nil, &block)
-        raise ArgumentError, 'Lead paragraph can only be used once per page' if @lead_paragraph_content
+        # Tracked on the view context: each ds_fixed_elements call builds a new collector.
+        if @view_context.instance_variable_get(:@ds_lead_paragraph_used)
+          raise ArgumentError, 'Lead paragraph can only be used once per page'
+        end
 
+        @view_context.instance_variable_set(:@ds_lead_paragraph_used, true)
         @lead_paragraph_content = block ? @view_context.capture(&block) : text
       end
 
@@ -44,7 +54,11 @@ module DesignSystem
       end
 
       def render
-        raise ArgumentError, 'Cannot use both backlink and breadcrumbs' if @backlink.present? && @breadcrumbs.present?
+        # Also check the page flow, so a backlink and breadcrumbs from separate collectors are caught.
+        if (@backlink.present? || @view_context.content_for?(:backlink)) &&
+           (@breadcrumbs.present? || @view_context.content_for?(:breadcrumbs))
+          raise ArgumentError, 'Cannot use both backlink and breadcrumbs'
+        end
 
         assign_slots
         render_component(:fixed_elements, fixed_elements: self)
@@ -53,11 +67,14 @@ module DesignSystem
       private
 
       def assign_slots
-        @view_context.content_for(:breadcrumbs) { render_component(:breadcrumbs, breadcrumbs:) } if @breadcrumbs.any?
+        # flush: true so rendering again replaces, rather than appends to, the slot.
+        if @breadcrumbs.any?
+          @view_context.content_for(:breadcrumbs, flush: true) { render_component(:breadcrumbs, breadcrumbs:) }
+        end
 
-        return unless @backlink.present?
+        return if @backlink.blank?
 
-        @view_context.content_for(:backlink) do
+        @view_context.content_for(:backlink, flush: true) do
           @view_context.link_to(@backlink[:label], @backlink[:path], class: "#{brand}-back-link")
         end
       end
