@@ -65,7 +65,8 @@ module DesignSystem
         hint_method = options.delete(:hint_method)
         caption = options.delete(:caption) || {}
         form_group = options.delete(:form_group) || {}
-        include_hidden = options.delete(:include_hidden) || config.default_collection_check_boxes_include_hidden
+        # A block default, not ||, so an explicit include_hidden: false is honoured
+        include_hidden = options.delete(:include_hidden) { config.default_collection_check_boxes_include_hidden }
 
         govuk_collection_check_boxes(method, collection, value_method, text_method, hint_method, hint:, legend:,
                                                                                                  caption:, small: false, form_group:, include_hidden:, **html_options, &)
@@ -79,7 +80,7 @@ module DesignSystem
         bold_labels = options.delete(:bold_labels)
         caption = options.delete(:caption) || {}
         form_group = options.delete(:form_group) || {}
-        include_hidden = options.delete(:include_hidden) || true
+        include_hidden = options.delete(:include_hidden) { config.default_collection_radio_buttons_include_hidden }
         legend = optional_legend(method, options)
 
         # value_method [Symbol, Proc] The method called against each member of the collection to provide the value.

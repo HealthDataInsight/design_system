@@ -35,6 +35,28 @@ module FormBuilderBrandTests
       end
     end
 
+    test 'ds_collection_check_boxes include_hidden' do
+      [[{}, 1], [{ include_hidden: true }, 1], [{ include_hidden: false }, 0]].each do |options, count|
+        @output_buffer = ActionView::OutputBuffer.new
+        @output_buffer = ds_form_with(model: assistants(:one), builder: @builder) do |f|
+          f.ds_collection_check_boxes(:desired_filling, Assistant::FILLINGS, :id, :title, options)
+        end
+
+        assert_select("input[type=hidden][name='assistant[desired_filling][]'][value='']", count:)
+      end
+    end
+
+    test 'ds_collection_radio_buttons include_hidden' do
+      [[{}, 1], [{ include_hidden: true }, 1], [{ include_hidden: false }, 0]].each do |options, count|
+        @output_buffer = ActionView::OutputBuffer.new
+        @output_buffer = ds_form_with(model: assistants(:one), builder: @builder) do |f|
+          f.ds_collection_radio_buttons(:colour, Assistant::COLOURS, :id, :title, options)
+        end
+
+        assert_select("input[type=hidden][name='assistant[colour]'][value='']", count:)
+      end
+    end
+
     test 'label hidden' do
       @output_buffer = ds_form_with(model: assistants(:one), builder: @builder) do |f|
         f.ds_select(:department_id, options_for_select(Department.all.map { |department| [department.title, department.id] }), label: { hidden: true })
