@@ -65,6 +65,16 @@ module DesignSystem
           end
         end
 
+        test 'renders summary list actions keeping caller classes' do
+          @output_buffer = ds_summary_list do |list|
+            list.add_row(key: 'Actions') do |row|
+              row.add_action('Edit', { 'path' => '/edit', 'class' => 'app-action' })
+            end
+          end
+
+          assert_select("a[class=\"#{@brand}-link app-action\"][href='/edit']:not([path])")
+        end
+
         test 'renders multiple actions in a summary list' do
           @output_buffer = ds_summary_list do |list|
             list.add_row(key: 'Actions') do |row|

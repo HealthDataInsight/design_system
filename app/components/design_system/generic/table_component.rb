@@ -26,8 +26,11 @@ module DesignSystem
         cell[:options][:type] == 'numeric'
       end
 
+      # Caller classes are added to the brand classes in extra; string keys are
+      # symbolized so a caller 'class' cannot emit a second class attribute.
       def html_cell_options(cell, **extra)
-        cell[:options].except(:type).merge(extra)
+        options = cell[:options].symbolize_keys.except(:type).merge(extra.except(:class))
+        css_class_options_merge(options, extra[:class].to_s.split)
       end
 
       def table_options

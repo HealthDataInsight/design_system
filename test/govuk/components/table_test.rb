@@ -85,6 +85,23 @@ module DesignSystem
           end
         end
 
+        test 'rendering govuk cells keeps caller classes alongside brand classes' do
+          @output_buffer = ds_table do |table|
+            table.add_column('Month you apply', class: 'govuk-!-width-one-half')
+            table.add_numeric_column('Rate', 'class' => 'app-rate')
+            table.add_row do |row|
+              row.add_cell('January', class: 'app-month')
+              row.add_cell('£95', 'class' => 'app-amount', 'type' => 'ignored')
+            end
+          end
+
+          assert_select('th[class="govuk-table__header govuk-!-width-one-half"][scope="col"]', text: 'Month you apply')
+          assert_select('th[class="govuk-table__header govuk-table__header--numeric app-rate"]', text: 'Rate')
+          assert_select('th[class="govuk-table__header app-month"][scope="row"]', text: /January/)
+          assert_select('td[class="govuk-table__cell govuk-table__cell--numeric app-amount"]', text: /£95/)
+          assert_select('[type]', count: 0)
+        end
+
         test 'rendering govuk table with too many cells' do
           error = assert_raises(ArgumentError) do
             ds_table do |table|

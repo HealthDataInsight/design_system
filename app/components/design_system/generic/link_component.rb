@@ -18,17 +18,19 @@ module DesignSystem
 
       def call
         if content.present?
-          type = options.delete(:type)
-          options[:class] = prep_link_classes(type)
-          link_to(name, options, html_options) { content }
+          link_to(name, link_html_options(options), html_options) { content }
         else
-          type = html_options.delete(:type)
-          html_options[:class] = prep_link_classes(type)
-          link_to(name, options, html_options)
+          link_to(name, options, link_html_options(html_options))
         end
       end
 
       private
+
+      # Adds the link or button classes to any caller-supplied classes.
+      def link_html_options(link_options)
+        link_options = link_options.symbolize_keys
+        css_class_options_merge(link_options.except(:type), prep_link_classes(link_options[:type]).split)
+      end
 
       def prep_link_classes(type)
         if type && button_type_class_hash[type].present?

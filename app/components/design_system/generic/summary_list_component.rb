@@ -22,11 +22,11 @@ module DesignSystem
       end
 
       def render_action(action)
-        options = action[:options].dup
+        options = action[:options].symbolize_keys
         path = options.delete(:path) || '#'
         hidden_text = options.delete(:hidden_text)
 
-        link_to(path, { class: "#{brand}-link" }.merge(options)) do
+        link_to(path, css_class_options_merge(options, ["#{brand}-link"])) do
           safe_join([action[:content], render_hidden_text(hidden_text)])
         end
       end
