@@ -51,6 +51,26 @@ module DesignSystem
             assert_select('span', text: 'Show assistant')
           end
         end
+
+        test 'rendering govuk links keeps caller classes alongside link classes' do
+          @output_buffer = ds_link_to('All assistants', assistants_path, class: 'app-link')
+
+          assert_select('a[class="govuk-link app-link"]', href: assistants_path)
+        end
+
+        test 'rendering govuk button link with string keys keeps caller classes' do
+          @output_buffer = ds_link_to('All assistants', assistants_path, 'class' => 'app-button', 'type' => :button)
+
+          assert_select('a[class="govuk-button app-button"]:not([type])', href: assistants_path)
+        end
+
+        test 'rendering govuk link with block keeps caller classes' do
+          @output_buffer = ds_link_to('https://example.com', class: 'app-link') do
+            content_tag(:span, 'Example')
+          end
+
+          assert_select('a[class="govuk-link app-link"]', href: 'https://example.com')
+        end
       end
     end
   end

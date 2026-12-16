@@ -20,6 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Table column and cell `class` options are now added to the brand classes instead of being dropped, and a
   `'class'` string key no longer produces a second `class` attribute.
+- `ds_link_to` and summary list actions now add caller-supplied classes to their own instead of replacing them
+  (or being replaced), and accept string keys.
 - Fixed form builders storing their brand in the shared `govuk_design_system_formbuilder` configuration, which could
   give a form another brand's CSS classes. Each form builder now keeps its own brand.
 - Fixed `ds_summary_card` taking its brand from the controller rather than its own class.
