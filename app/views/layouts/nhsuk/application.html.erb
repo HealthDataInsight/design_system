@@ -91,7 +91,7 @@
             <li class="nhsuk-footer__list-item">
               <%= link_to link[:name],
                   link[:href],
-                  { class: "nhsuk-footer__list-item-link" }.merge(link[:options] || {}) %>
+                  css_class_options_merge(link[:options] || {}, %w[nhsuk-footer__list-item-link]) %>
             </li>
           <% end %>
         <% end %>
