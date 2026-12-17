@@ -49,6 +49,13 @@ class FrontendRakeTest < ActiveSupport::TestCase
     assert_operator task_source.index('Helpers.npm_install('), :<, task_source.index('Helpers.remove_existing_versions(')
   end
 
+  test 'make_* cleanup only removes the temp dir and runs no npm command in the project root' do
+    task_source = File.read(File.expand_path('../../lib/tasks/frontend.rake', __dir__))
+
+    assert_no_match(/npm uninstall/, task_source)
+    assert_includes task_source, 'FileUtils.remove_entry_secure(temp_dir)'
+  end
+
   test 'js:build installs from the lockfile without lifecycle scripts' do
     rakefile = File.read(File.expand_path('../../Rakefile', __dir__))
 
