@@ -62,4 +62,19 @@ class FrontendRakeTest < ActiveSupport::TestCase
     assert_includes rakefile, "sh 'npm ci --ignore-scripts --no-audit --no-fund'"
     assert_no_match(/sh 'npm install/, rakefile)
   end
+
+  test 'js:build only removes the old bundle after esbuild succeeds' do
+    rakefile = File.read(File.expand_path('../../Rakefile', __dir__))
+    build = rakefile[/def self\.build.*?\n  end\n/m]
+
+    assert_operator build.index('sh esbuild_command('), :<, build.index('remove_old_builds')
+  end
+
+  test 'deploy_to_rubygems rebuilds and checks for the bundle file, not just its directory' do
+    rakefile = File.read(File.expand_path('../../Rakefile', __dir__))
+
+    assert_includes rakefile, "task deploy_to_rubygems: 'js:build' do"
+    assert_includes rakefile, 'File.file?("public/design_system/static/design_system-#{DesignSystem::VERSION}/design_system.js")'
+    assert_no_match(/Dir\.exist\?/, rakefile)
+  end
 end
