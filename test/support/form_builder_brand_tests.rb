@@ -57,6 +57,15 @@ module FormBuilderBrandTests
       end
     end
 
+    test 'ds_check_box_divider and ds_radio_divider' do
+      @output_buffer = ds_form_with(model: assistants(:one), builder: @builder) do |f|
+        f.ds_check_box_divider + f.ds_radio_divider('either')
+      end
+
+      assert_select("div.#{@brand}-checkboxes__divider", 'or')
+      assert_select("div.#{@brand}-radios__divider", 'either')
+    end
+
     test 'label hidden' do
       @output_buffer = ds_form_with(model: assistants(:one), builder: @builder) do |f|
         f.ds_select(:department_id, options_for_select(Department.all.map { |department| [department.title, department.id] }), label: { hidden: true })
