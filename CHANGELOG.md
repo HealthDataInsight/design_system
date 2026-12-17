@@ -18,6 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `rake js:build` now keeps the existing JavaScript bundle if esbuild fails, and `rake deploy_to_rubygems` rebuilds
+  the bundle first and refuses to publish unless `design_system.js` exists.
 - Table column and cell `class` options are now added to the brand classes instead of being dropped, and a
   `'class'` string key no longer produces a second `class` attribute.
 - `ds_link_to` and summary list actions now add caller-supplied classes to their own instead of replacing them
