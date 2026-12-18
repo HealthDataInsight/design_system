@@ -58,3 +58,18 @@ ds_summary_card(
 end
 %>
 <% end %>
+
+<%= component_preview :summary_list_widths do %>
+<%%=
+ds_summary_list do |list|
+  list.add_row('Cohort', 'All patients diagnosed in 2024') do |row|
+    row.add_action('Definition (opens in a new tab)', path: '#', target: '_blank',
+                   hidden_text: ' of the cohort', width: :one_third)
+  end
+  list.add_row('Outcome') do |row|
+    row.add_key('Outcome', width: :one_quarter)
+    row.add_value('One-year survival', width: :one_half)
+  end
+end
+%>
+<% end %>
