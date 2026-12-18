@@ -10,12 +10,24 @@ module DesignSystem
       def initialize(object_name, object, template, options)
         object_name = object_name.to_s if object_name.is_a?(Symbol)
         super
-
-        config.brand = self.class.brand
       end
 
-      # TODO: will be supported in next PR
-      # dividers
+      delegate :brand, to: :class
+
+      # A per-builder copy of the gem's process-wide configuration, so this
+      # builder's brand never leaks into (or from) forms of another brand.
+      def config
+        @config ||= GOVUKDesignSystemFormBuilder.config.inheritable_copy.tap { |copy| copy.brand = brand }
+      end
+
+      # The gem hardcodes govuk- for the checkbox divider, so build both with this builder's brand.
+      def ds_check_box_divider(text = config.default_check_box_divider_text)
+        @template.tag.div(text, class: "#{brand}-checkboxes__divider")
+      end
+
+      def ds_radio_divider(text = config.default_radio_divider_text)
+        @template.tag.div(text, class: "#{brand}-radios__divider")
+      end
 
       # Same interface as ActionView::Helpers::FormHelper.check_box, but with label automatically added.
       def ds_check_box(method, options = {}, checked_value = '1', unchecked_value = '0')
@@ -60,7 +72,8 @@ module DesignSystem
         hint_method = options.delete(:hint_method)
         caption = options.delete(:caption) || {}
         form_group = options.delete(:form_group) || {}
-        include_hidden = options.delete(:include_hidden) || config.default_collection_check_boxes_include_hidden
+        # A block default, not ||, so an explicit include_hidden: false is honoured
+        include_hidden = options.delete(:include_hidden) { config.default_collection_check_boxes_include_hidden }
 
         govuk_collection_check_boxes(method, collection, value_method, text_method, hint_method, hint:, legend:,
                                                                                                  caption:, small: false, form_group:, include_hidden:, **html_options, &)
@@ -74,7 +87,7 @@ module DesignSystem
         bold_labels = options.delete(:bold_labels)
         caption = options.delete(:caption) || {}
         form_group = options.delete(:form_group) || {}
-        include_hidden = options.delete(:include_hidden) || true
+        include_hidden = options.delete(:include_hidden) { config.default_collection_radio_buttons_include_hidden }
         legend = optional_legend(method, options)
 
         # value_method [Symbol, Proc] The method called against each member of the collection to provide the value.
@@ -182,20 +195,18 @@ module DesignSystem
 
       # Same interface as ActionView::Helpers::FormHelper.hidden_field, but with label automatically added and takes a show_text option
       def ds_hidden_field(method, options = {})
-        @brand = config.brand
-
         options[:class] = Array(options[:class])
-        options[:class] << "#{@brand}-visually-hidden"
+        options[:class] << visually_hidden_class
 
         label_hash = options.delete(:label) || {}
         label = ds_label(method, label_hash)
         show_text = options.delete(:show_text)
 
-        content_tag(:div, class: "#{@brand}-form-group") do
+        content_tag(:div, class: "#{brand}-form-group") do
           components = []
           components << label if label
           components << hidden_field(method, **options)
-          components << content_tag(:span, show_text, class: "#{@brand}-body-m") if show_text
+          components << content_tag(:span, show_text, class: "#{brand}-body-m") if show_text
 
           safe_join(components)
         end
@@ -367,6 +378,10 @@ module DesignSystem
       end
 
       private
+
+      def visually_hidden_class
+        "#{brand}-visually-hidden"
+      end
 
       def optional_label(method_or_value, options, fallback_text = nil)
         # We want to fallback to the default label text if no custom text is provided

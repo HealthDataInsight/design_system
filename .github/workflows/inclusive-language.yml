@@ -1,17 +1,24 @@
 ---
 name: "Inclusive Language"
-on: push  # yamllint disable-line rule:truthy
+"on":
+  push:
+    branches: [main]
+  pull_request:
 
-permissions: read-all
+permissions:
+  contents: read
 
 jobs:
   test_inclusivity:
     name: Inclusive Language Tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: 20
+          persist-credentials: false
+      - name: Set up Node via mise
+        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+      - name: Install alex from package-lock.json
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Run alex
-        run: npx alex --why
+        run: npx --no-install alex --why

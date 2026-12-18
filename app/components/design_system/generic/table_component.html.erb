@@ -1,0 +1,26 @@
+<%= content_tag(:div, **options) do %>
+  <%= content_tag(:table, **table_options) do %>
+    <% if table.caption %>
+      <%= content_tag(:caption, table.caption, class: caption_classes) %>
+    <% end %>
+    <thead class="<%= brand %>-table__head" role="rowgroup">
+      <tr class="<%= brand %>-table__row" role="row">
+        <% table.columns.each do |column| %>
+          <%= content_tag(:th, cell_content(column), **column_header_options(column)) %>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody class="<%= brand %>-table__body">
+      <% table.rows.each do |row| %>
+        <tr class="<%= brand %>-table__row" role="row">
+          <% row.each_with_index do |cell, index| %>
+            <%= content_tag(index.zero? ? :th : :td, **body_cell_options(cell, index)) do %>
+              <%= responsive_heading(index) %>
+              <%= cell_content(cell) %>
+            <% end %>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  <% end %>
+<% end %>

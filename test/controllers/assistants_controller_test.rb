@@ -34,7 +34,7 @@ class AssistantsControllerTest < ActionDispatch::IntegrationTest
           role_id: 1,
           terms_agreed: true,
           title: 'Foo',
-          website: 'http://www.example.com'
+          website: 'https://www.example.com'
         }
       }
     end

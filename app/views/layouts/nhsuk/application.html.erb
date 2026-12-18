@@ -105,11 +105,11 @@
   </div>
 </footer>
 
-  <script type="module" src="/design_system/static/nhsuk-frontend-10.3.1/nhsuk-frontend.min.js"></script>
-  <script type="module">
+  <%= javascript_include_tag "/design_system/static/nhsuk-frontend-10.3.1/nhsuk-frontend.min.js", type: "module", nonce: true %>
+  <%= javascript_tag type: "module", nonce: true do %>
     import { initAll } from '/design_system/static/nhsuk-frontend-10.3.1/nhsuk-frontend.min.js'
     initAll()
-  </script>
+  <% end %>
 </body>
 
 </html>

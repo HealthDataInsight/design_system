@@ -1,0 +1,8 @@
+# Placeholder filename in the decision record guide; not a real file.
+0XXX-new-title\.md$
+
+# Patreon returns 403 to automated link checkers (npm funding URLs in lockfiles).
+^https://www\.patreon\.com/
+
+# The dummy app the WCAG workflows start and test; it only runs inside those workflows.
+^http://localhost(:\d+)?/

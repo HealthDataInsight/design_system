@@ -1,0 +1,9 @@
+{
+  "Globs": [
+    "**/.git/**",
+    "**/megalinter-reports/**",
+    "**/node_modules/**",
+    "**/public/design_system/static/**",
+    "**/test/dummy/config/code_safety.yml"
+  ]
+}

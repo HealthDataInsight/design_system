@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
@@ -10,10 +10,42 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Added a `width:` option to `ds_summary_list` row keys, values and actions to resize those columns using the standard grid widths.
+- Added `ds_check_box_divider` and `ds_radio_divider` form builder helpers for the "or" divider between options.
 
 ### Changed
 
 - Moved the `alert_and_notice` partial from `app/views/layouts/` to `app/views/shared/`; apps that override it must move their copy to match.
+- `ds_pagination` now HTML-escapes `previous_label`/`next_label` unless they are `html_safe`.
+- `ds_render_template` now raises `ArgumentError` for an unregistered brand or a layout other than `application`,
+  `full_page` or `left_panel`.
+- `ds_start_button` now adds caller-supplied classes to its own, and ignores caller `href` and `role` overrides.
+- GOV.UK and NHS.UK now share one table template, one `make_*` rake task and one set of code example styles.
+
+### Fixed
+
+- `rake js:build` now keeps the existing JavaScript bundle if esbuild fails, and `rake deploy_to_rubygems` rebuilds
+  the bundle first and refuses to publish unless `design_system.js` exists.
+- Table column and cell `class` options are now added to the brand classes instead of being dropped, and a
+  `'class'` string key no longer produces a second `class` attribute.
+- `ds_link_to` and summary list actions now add caller-supplied classes to their own instead of replacing them
+  (or being replaced), and accept string keys.
+- Fixed form builders storing their brand in the shared `govuk_design_system_formbuilder` configuration, which could
+  give a form another brand's CSS classes. Each form builder now keeps its own brand.
+- Fixed `ds_summary_card` taking its brand from the controller rather than its own class.
+- The generic pagination renderer now derives its arrow icon classes from the brand, not from NHS.UK.
+- GOV.UK and NHS layout scripts now carry the CSP nonce, so they run under a nonce-based `script-src`.
+- `DesignSystem::Branded` methods are no longer routable as controller actions.
+- `ds_collection_check_boxes` and `ds_collection_radio_buttons` now honour `include_hidden: false`; radio buttons
+  default it from `default_collection_radio_buttons_include_hidden`.
+- `ds_fixed_elements` no longer duplicates breadcrumbs or the back link when a collector is rendered more than once,
+  and now raises when a backlink and breadcrumbs, or a second lead paragraph, come from separate calls on one page.
+- The `ds_fixed_elements` collector's `backlink` now returns the backlink when called with no arguments, instead of
+  raising `ArgumentError`.
+
+### Security
+
+- `make_govuk` and `make_nhsuk` now anchor version validation to the whole string (`\A...\z`) and call
+  `npm install` without a shell, so a multi-line version argument can no longer run extra shell commands.
 
 ## [0.17.0] - 2026-11-04
 
@@ -146,25 +178,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.9.5] - 2025-12-15
 
-## Fixed
+### Fixed
 
 - Check that the consuming app is using importmap before configuring it
 
 ## [0.9.4] - 2025-12-09
 
-## Fixed
+### Fixed
 
 - Load the Branded concern before each request (in development)
 
 ## [0.9.3] - 2025-10-13
 
-## Fixed
+### Fixed
 
 - Reverting the ignoring of all.rb autoloading via Zeitwerk.
 
 ## [0.9.2] - 2025-10-08
 
-## Fixed
+### Fixed
 
 - Adding a stub class for all.rb to make zeitwerk happy
 

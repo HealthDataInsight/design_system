@@ -109,6 +109,24 @@ module DesignSystem
 
           assert_select('td.nhsuk-table__cell#notes-cell[role="cell"]', text: /Extra/)
         end
+
+        test 'rendering nhsuk cells keeps caller classes alongside brand classes' do
+          @output_buffer = ds_table do |table|
+            table.add_column('Month you apply', class: 'nhsuk-u-one-half')
+            table.add_numeric_column('Rate', 'class' => 'app-rate')
+            table.add_row do |row|
+              row.add_cell('January', class: 'app-month')
+              row.add_cell('£95', 'class' => 'app-amount', 'type' => 'ignored')
+            end
+          end
+
+          assert_select('th[class="nhsuk-table__header nhsuk-u-one-half"][scope="col"][role="columnheader"]',
+                        text: 'Month you apply')
+          assert_select('th[class="nhsuk-table__header nhsuk-table__header--numeric app-rate"]', text: 'Rate')
+          assert_select('th[class="nhsuk-table__header app-month"][scope="row"][role="rowheader"]', text: /January/)
+          assert_select('td[class="nhsuk-table__cell nhsuk-table__cell--numeric app-amount"][role="cell"]', text: /£95/)
+          assert_select('[type]', count: 0)
+        end
       end
     end
   end

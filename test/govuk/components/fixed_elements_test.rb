@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'test_helper'
+require_relative '../../support/fixed_elements_brand_tests'
 
 module DesignSystem
   module Govuk
@@ -8,6 +9,7 @@ module DesignSystem
       # This tests the govuk fixed elements component
       class FixedElementsTest < ActionView::TestCase
         include DesignSystemHelper
+        include FixedElementsBrandTests
 
         setup do
           @brand = 'govuk'
@@ -29,15 +31,6 @@ module DesignSystem
 
           assert_select('span.govuk-caption-m', text: 'Typography')
           assert_select('h1.govuk-heading-xl', text: 'Headings')
-        end
-
-        test 'using both backlink and breadcrumbs raises' do
-          assert_raises(ArgumentError, 'Cannot use both backlink and breadcrumbs') do
-            ds_fixed_elements do |ds|
-              ds.breadcrumb 'Home', root_path
-              ds.backlink 'Back', root_path
-            end
-          end
         end
       end
     end
