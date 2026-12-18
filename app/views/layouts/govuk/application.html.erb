@@ -141,7 +141,7 @@
                 <li class="govuk-footer__inline-list-item">
                   <%= link_to link[:name],
                       link[:href],
-                      { class: "govuk-footer__link" }.merge(link[:options] || {}) %>
+                      css_class_options_merge(link[:options] || {}, %w[govuk-footer__link]) %>
                 </li>
               <% end %>
             <% end %>
