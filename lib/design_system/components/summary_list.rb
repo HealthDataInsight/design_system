@@ -58,7 +58,7 @@ module DesignSystem
       private
 
       def extract_width(column, options)
-        options = options.dup
+        options = options.symbolize_keys
         width = options.delete(:width)
         return options unless width
 

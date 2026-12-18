@@ -134,7 +134,7 @@ module DesignSystem
             list.add_row(key: 'Definition') do |row|
               row.add_key('Definition', width: :one_quarter)
               row.add_value('Cohort', width: :half)
-              row.add_action('Definition (opens in a new tab)', path: '/d', target: '_blank', width: :one_third)
+              row.add_action('Definition (opens in a new tab)', path: '/d', target: '_blank', 'width' => :one_third)
             end
           end
 
