@@ -20,7 +20,14 @@ module DesignSystem
         @config ||= GOVUKDesignSystemFormBuilder.config.inheritable_copy.tap { |copy| copy.brand = brand }
       end
 
-      # Radio and checkbox dividers aren't supported yet, see #326
+      # The gem hardcodes govuk- for the checkbox divider, so build both with this builder's brand.
+      def ds_check_box_divider(text = config.default_check_box_divider_text)
+        @template.tag.div(text, class: "#{brand}-checkboxes__divider")
+      end
+
+      def ds_radio_divider(text = config.default_radio_divider_text)
+        @template.tag.div(text, class: "#{brand}-radios__divider")
+      end
 
       # Same interface as ActionView::Helpers::FormHelper.check_box, but with label automatically added.
       def ds_check_box(method, options = {}, checked_value = '1', unchecked_value = '0')
