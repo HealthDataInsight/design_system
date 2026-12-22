@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Added a `width:` option to `ds_summary_list` row keys, values and actions to resize those columns using the standard grid widths.
 - Added `ds_check_box_divider` and `ds_radio_divider` form builder helpers for the "or" divider between options.
 
 ### Changed

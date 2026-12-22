@@ -9,6 +9,7 @@ module DesignSystem
         def setup
           @brand = 'nhsuk'
           @visually_hidden_class = 'nhsuk-u-visually-hidden'
+          @width_class = 'nhsuk-u-width'
           @controller.stubs(:brand).returns(@brand)
         end
       end
