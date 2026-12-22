@@ -3,6 +3,7 @@
 # The helpers for the design system
 module DesignSystemHelper
   include ActionView::Helpers::FormHelper
+  include DesignSystem::Helpers::CssHelper
 
   def brand
     controller.send(:brand)
